@@ -1,109 +1,207 @@
 // src/components/sections/Contact.tsx
 "use client";
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
-import { FadeIn, SectionLabel } from "@/components/ui/FadeIn";
+import { navLinks, profile } from "@/data/portfolio";
+import { Icon } from "@/components/ui/Icon";
 
-export function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+type FieldErrors = Partial<Record<"name" | "message", string>>;
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-    setTimeout(() => setStatus("sent"), 1500);
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard can be blocked (e.g. insecure context); the email stays visible to copy by hand.
+      setCopied(false);
+    }
   };
 
   return (
-    <section id="contact" className="py-32 bg-bg">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 xl:gap-24 items-start">
-          {/* Left */}
-          <FadeIn>
-            <SectionLabel>Get in Touch</SectionLabel>
-            <h2 className="font-display font-black text-4xl xl:text-5xl text-ink tracking-tight leading-[1.1] mb-4">
-              Let's build something{" "}
-              <em className="italic font-normal" style={{ fontFamily: "Georgia, serif", color: "#8888b0" }}>great.</em>
-            </h2>
-            <p className="text-ink-2 text-base leading-relaxed mb-10">
-              Whether you need a data strategy overhaul, a predictive model, an analytics platform, or a production-grade web app — I'd love to hear about your project.
+    <button
+      type="button"
+      onClick={copy}
+      className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+    >
+      <Icon name={copied ? "check" : "copy"} size={16} />
+      {copied ? "Copied" : "Copy email"}
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Email address copied to clipboard" : ""}
+      </span>
+    </button>
+  );
+}
+
+export function Contact() {
+  const [errors, setErrors] = useState<FieldErrors>({});
+
+  // There is no backend: the form composes an email in the visitor's own mail app.
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const organization = String(data.get("organization") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    const nextErrors: FieldErrors = {};
+    if (!name) nextErrors.name = "Please enter your name.";
+    if (!message) nextErrors.message = "Please write a short message.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      const firstInvalid = event.currentTarget.querySelector<HTMLElement>(
+        nextErrors.name ? "#contact-name" : "#contact-message",
+      );
+      firstInvalid?.focus();
+      return;
+    }
+
+    const subject = organization ? `OJT / internship inquiry from ${organization}` : `Message from ${name}`;
+    const body = `${message}\n\n— ${name}${organization ? `, ${organization}` : ""}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const fieldClass =
+    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-[15px] text-paper placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
+
+  return (
+    <section id="contact" aria-labelledby="contact-heading" className="on-dark bg-ink py-20 text-paper sm:py-24">
+      <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6" data-reveal>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/70">
+            <span className="text-accent-onDark">06</span>
+            <span aria-hidden="true"> / </span>
+            Contact
+          </p>
+          <h2 id="contact-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+            Hiring an OJT trainee or intern?
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+            I’m open to {profile.openTo} in data analysis, quality assurance, or software development. Email is the
+            fastest way to reach me.
+          </p>
+
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-8 inline-flex items-center gap-3 break-all text-xl font-semibold text-paper underline decoration-white/30 underline-offset-8 transition-colors hover:decoration-accent-onDark sm:text-2xl"
+          >
+            {profile.email}
+            <Icon name="arrow-up-right" size={22} className="shrink-0" />
+          </a>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <CopyEmailButton />
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+            >
+              <Icon name="github" size={16} />
+              github.com/Kortzyy
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            {profile.linkedin ? (
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+              >
+                <Icon name="linkedin" size={16} />
+                LinkedIn
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : null}
+          </div>
+
+          <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 text-sm">
+            <div>
+              <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Location</dt>
+              <dd className="mt-1 text-paper">{profile.location}</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Available for</dt>
+              <dd className="mt-1 text-paper">{profile.openTo}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="lg:col-span-6" data-reveal>
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="rounded-md border border-white/15 p-6 sm:p-8"
+            aria-describedby="contact-form-note"
+          >
+            <h3 className="text-lg font-semibold">Send a message</h3>
+            <p id="contact-form-note" className="mt-1 text-sm text-white/70">
+              This opens your email app with the message filled in, addressed to {profile.email}.
             </p>
 
-            <div className="flex flex-col gap-3">
-              {[
-                { ico: "✉", label: "Email", val: "hello@alexrivera.dev", href: "mailto:hello@alexrivera.dev" },
-                { ico: "in", label: "LinkedIn", val: "linkedin.com/in/alexrivera", href: "https://linkedin.com/in/alexrivera" },
-                { ico: "gh", label: "GitHub", val: "github.com/alexrivera", href: "https://github.com/alexrivera" },
-                { ico: "kg", label: "Kaggle", val: "kaggle.com/alexrivera", href: "https://kaggle.com/alexrivera" },
-              ].map((ch) => (
-                <a key={ch.label} href={ch.href} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 card-base hover:border-violet/25 hover:translate-x-1 transition-all duration-200 group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-violet/10 border border-violet/15 flex items-center justify-center text-violet text-xs font-bold flex-shrink-0">
-                    {ch.ico}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[10px] text-ink-3 uppercase tracking-widest">{ch.label}</div>
-                    <div className="text-sm font-medium text-ink mt-0.5 truncate">{ch.val}</div>
-                  </div>
-                  <svg className="text-ink-3 group-hover:text-violet group-hover:translate-x-1 transition-all duration-200 flex-shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Form */}
-          <FadeIn delay={0.2}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-8 bg-surface border border-border rounded-3xl">
-              <div className="grid sm:grid-cols-2 gap-5">
-                {[
-                  { id: "name", label: "Name", type: "text", placeholder: "Jane Smith" },
-                  { id: "email", label: "Email", type: "email", placeholder: "jane@example.com" },
-                ].map((f) => (
-                  <div key={f.id} className="flex flex-col gap-2">
-                    <label htmlFor={f.id} className="text-[11px] font-semibold text-ink-3 uppercase tracking-widest">{f.label}</label>
-                    <input
-                      type={f.type} id={f.id} placeholder={f.placeholder} required
-                      className="bg-bg-3 border border-border-2 rounded-xl px-4 py-3 text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-violet/50 focus:shadow-[0_0_0_3px_rgba(124,106,255,0.1)] transition-all duration-200"
-                    />
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="subject" className="text-[11px] font-semibold text-ink-3 uppercase tracking-widest">Subject</label>
+            <div className="mt-6 space-y-5">
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-medium">
+                  Your name
+                </label>
                 <input
-                  type="text" id="subject" placeholder="Project inquiry"
-                  className="bg-bg-3 border border-border-2 rounded-xl px-4 py-3 text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-violet/50 focus:shadow-[0_0_0_3px_rgba(124,106,255,0.1)] transition-all duration-200"
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
+                  className={`${fieldClass} mt-2`}
                 />
+                {errors.name ? (
+                  <p id="contact-name-error" className="mt-1.5 text-sm text-[#FCA5A5]">
+                    {errors.name}
+                  </p>
+                ) : null}
               </div>
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-[11px] font-semibold text-ink-3 uppercase tracking-widest">Message</label>
-                <textarea
-                  id="message" rows={5} required placeholder="Tell me about your project and the business problem you're trying to solve..."
-                  className="bg-bg-3 border border-border-2 rounded-xl px-4 py-3 text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-violet/50 focus:shadow-[0_0_0_3px_rgba(124,106,255,0.1)] transition-all duration-200 resize-none"
+
+              <div>
+                <label htmlFor="contact-organization" className="block text-sm font-medium">
+                  Company or organization <span className="font-normal text-white/60">(optional)</span>
+                </label>
+                <input
+                  id="contact-organization"
+                  name="organization"
+                  type="text"
+                  autoComplete="organization"
+                  className={`${fieldClass} mt-2`}
                 />
               </div>
 
-              {status === "sent" ? (
-                <div className="flex items-center gap-3 p-4 bg-teal/8 border border-teal/20 rounded-xl">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#00d4aa" strokeWidth="1.4"/><path d="M4.5 8l2.5 2.5 5-5" stroke="#00d4aa" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  <span className="text-sm font-semibold text-teal">Message sent! I'll be in touch within 24 hours.</span>
-                </div>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="flex items-center justify-center gap-2.5 py-3.5 bg-violet text-white font-semibold text-sm rounded-xl transition-all duration-200 hover:bg-violet-light hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet/30 disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {status === "sending" ? "Sending…" : "Send Message"}
-                  {status === "idle" && (
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  )}
-                </button>
-              )}
-            </form>
-          </FadeIn>
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  required
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  className={`${fieldClass} mt-2 resize-y`}
+                />
+                {errors.message ? (
+                  <p id="contact-message-error" className="mt-1.5 text-sm text-[#FCA5A5]">
+                    {errors.message}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            <button type="submit" className="btn mt-6 w-full bg-paper text-ink hover:bg-white sm:w-auto">
+              <Icon name="mail" size={16} />
+              Open in email app
+            </button>
+          </form>
         </div>
       </div>
     </section>
@@ -111,26 +209,72 @@ export function Contact() {
 }
 
 export function Footer() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-border bg-bg py-8">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="font-display font-black text-xl text-ink tracking-tight">AR<span className="text-violet">.</span></span>
-          <span className="text-xs text-ink-3">© 2025 Alex Rivera. All rights reserved.</span>
+    <footer className="on-dark border-t border-white/10 bg-ink text-paper">
+      <div className="container-page flex flex-col gap-6 py-10 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="grid h-9 w-9 place-items-center rounded bg-paper font-mono text-[13px] font-medium tracking-wider text-ink"
+          >
+            {profile.initials}
+          </span>
+          <div>
+            <p className="text-sm font-semibold">Kurt Russel B. Zarate</p>
+            <p className="text-xs text-white/60">
+              © {year} · {profile.focusRoles.join(" · ")}
+            </p>
+          </div>
         </div>
-        <div className="flex items-center gap-5">
-          {[
-            { label: "GitHub", href: "#" },
-            { label: "LinkedIn", href: "#" },
-            { label: "Kaggle", href: "#" },
-            { label: "Twitter/X", href: "#" },
-          ].map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-              className="text-xs text-ink-3 hover:text-ink transition-colors duration-200"
+
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-5 text-sm text-white/75 xl:gap-y-2">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="inline-flex min-h-[44px] items-center hover:text-paper xl:min-h-0">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
+          >
+            <Icon name="mail" size={18} />
+            <span className="sr-only">Email {profile.email}</span>
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
+          >
+            <Icon name="github" size={18} />
+            <span className="sr-only">GitHub profile (opens in a new tab)</span>
+          </a>
+          {profile.linkedin ? (
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
             >
-              {s.label}
+              <Icon name="linkedin" size={18} />
+              <span className="sr-only">LinkedIn profile (opens in a new tab)</span>
             </a>
-          ))}
+          ) : null}
+          <a
+            href="#top"
+            className="ml-2 inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-sm text-white/75 hover:text-paper"
+          >
+            Back to top
+            <Icon name="arrow-up-right" size={14} className="-rotate-45" />
+          </a>
         </div>
       </div>
     </footer>

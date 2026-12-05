@@ -3,116 +3,115 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap");
-
-/* ── Cabinet Grotesk (display) via CDN workaround via Google-compatible ── */
-@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@700,500,400,300&display=swap");
-
-:root {
-  --font-cabinet: "Cabinet Grotesk", sans-serif;
-  --font-satoshi: "Satoshi", sans-serif;
-}
-
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-
   html {
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    /* Keeps section headings clear of the sticky header when jumping to an anchor. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: #080811;
-    color: #eeeef8;
-    font-family: var(--font-satoshi), system-ui, sans-serif;
-    overflow-x: hidden;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: rgba(124, 106, 255, 0.3);
-    color: #fff;
+    background: #dbeafe;
+    color: #0a0a0a;
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #0d0d1a; }
-  ::-webkit-scrollbar-thumb { background: rgba(124,106,255,0.4); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(124,106,255,0.7); }
-}
-
-@layer utilities {
-  .font-display { font-family: var(--font-cabinet), sans-serif; }
-  .font-body    { font-family: var(--font-satoshi), sans-serif; }
-
-  /* Text gradient */
-  .text-gradient-violet {
-    background: linear-gradient(135deg, #7c6aff, #a09bff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-gradient-teal {
-    background: linear-gradient(135deg, #00d4aa, #4fffdb);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-gradient-mixed {
-    background: linear-gradient(135deg, #7c6aff 0%, #00d4aa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* One visible, consistent focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
-  /* Outline text */
-  .text-outline {
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
-    color: transparent;
+  .on-dark :focus-visible {
+    outline-color: #93c5fd;
   }
 
-  /* Glow effects */
-  .glow-violet { box-shadow: 0 0 40px rgba(124,106,255,0.25); }
-  .glow-teal   { box-shadow: 0 0 40px rgba(0,212,170,0.2); }
-
-  /* Grid background */
-  .bg-grid {
-    background-image: linear-gradient(rgba(124,106,255,0.04) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(124,106,255,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  /* Noise texture overlay */
-  .noise-overlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 128px;
-    opacity: 0.025;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Section label */
-  .section-label {
-    @apply text-[11px] font-semibold tracking-[0.2em] uppercase text-violet mb-3 font-display;
-  }
-
-  /* Card base */
-  .card-base {
-    @apply bg-surface border border-border rounded-2xl transition-all duration-300;
-  }
-  .card-base:hover {
-    @apply border-border-2;
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* ── Framer Motion will handle most animations ── */
-/* Skill bar transitions */
-.skill-bar-fill {
-  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /* Small monospace label used for section numbers, dates and metadata. */
+  .label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-3;
+  }
+
+  .link {
+    @apply font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-5 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink bg-surface text-ink hover:bg-ink hover:text-paper;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line-strong bg-transparent text-ink hover:border-ink;
+  }
+}
+
+/* ── Scroll reveal ────────────────────────────────────────────
+   Content is only hidden when JavaScript is running (the `js` class is set
+   in <head>), so the page stays fully readable without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Native <dialog> used by the certificate viewer. */
+dialog::backdrop {
+  background: rgba(10, 10, 10, 0.72);
 }
