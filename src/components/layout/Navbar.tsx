@@ -1,122 +1,166 @@
 // src/components/layout/Navbar.tsx
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { navLinks } from "@/data/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { navLinks, profile } from "@/data/portfolio";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState<string>("");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Border under the header once the page has scrolled.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNav = (href: string) => {
-    setOpen(false);
-    setActive(href);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
+  // Highlight the section currently in the middle of the viewport.
+  useEffect(() => {
+    const sections = ["#top", ...navLinks.map((link) => link.href)]
+      .map((selector) => document.querySelector<HTMLElement>(selector))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id === "top" ? "" : `#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Mobile menu: close on Escape, lock page scroll while open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // Close the mobile menu if the window grows to desktop width.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => query.matches && setOpen(false);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled && "bg-bg/85 backdrop-blur-xl border-b border-border"
-        )}
-      >
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Logo */}
-          <a href="#home" className="font-display font-black text-xl tracking-tight flex items-center gap-0.5">
-            AR<span className="text-violet">.</span>
-          </a>
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-paper/95 transition-colors supports-[backdrop-filter]:bg-paper/90",
+        scrolled || open ? "border-line" : "border-transparent",
+      )}
+    >
+      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-6">
+        <a href="#top" className="group flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="grid h-9 w-9 place-items-center rounded bg-ink font-mono text-[13px] font-medium tracking-wider text-paper transition-colors group-hover:bg-accent"
+          >
+            {profile.initials}
+          </span>
+          <span className="sr-only text-sm font-semibold tracking-tight sm:not-sr-only sm:whitespace-nowrap">Kurt Russel Zarate</span>
+          <span className="sr-only"> (back to top)</span>
+        </a>
 
-          {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-8 ml-auto">
-            {navLinks.map((link) => (
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = active === link.href;
+            return (
               <li key={link.href}>
-                <button
-                  onClick={() => handleNav(link.href)}
+                <a
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "text-[13px] font-medium transition-colors duration-200 relative group",
-                    active === link.href ? "text-ink" : "text-ink-2 hover:text-ink"
+                    "relative inline-flex min-h-[44px] items-center px-3 text-sm transition-colors",
+                    isActive ? "font-medium text-ink" : "text-ink-3 hover:text-ink",
                   )}
                 >
                   {link.label}
-                  <span className={cn(
-                    "absolute -bottom-0.5 left-0 h-px bg-violet transition-all duration-300",
-                    active === link.href ? "w-full" : "w-0 group-hover:w-full"
-                  )} />
-                </button>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-3 bottom-2 h-px origin-left bg-accent transition-transform duration-200",
+                      isActive ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
+                </a>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          {/* CTA */}
+        <div className="flex items-center gap-2">
           <a
-            href="#contact"
-            className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg border border-violet/35 text-violet text-[13px] font-semibold transition-all duration-200 hover:bg-violet hover:text-white hover:border-violet"
+            href={profile.cvPath}
+            download={profile.cvFileName}
+            className="btn-secondary hidden min-h-[40px] whitespace-nowrap px-4 sm:inline-flex"
           >
-            Hire Me
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            <Icon name="download" size={16} />
+            Download CV
           </a>
-
-          {/* Mobile menu btn */}
           <button
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-            className="md:hidden flex flex-col gap-1.5 p-1"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-line-strong text-ink lg:hidden"
           >
-            <motion.span
-              animate={{ rotate: open ? 45 : 0, y: open ? 8 : 0 }}
-              className="block w-5 h-px bg-ink"
-            />
-            <motion.span
-              animate={{ opacity: open ? 0 : 1, scaleX: open ? 0 : 1 }}
-              className="block w-5 h-px bg-ink"
-            />
-            <motion.span
-              animate={{ rotate: open ? -45 : 0, y: open ? -8 : 0 }}
-              className="block w-5 h-px bg-ink"
-            />
+            <Icon name={open ? "close" : "menu"} size={20} />
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-bg/97 backdrop-blur-xl border-b border-border md:hidden"
-          >
-            <div className="flex flex-col divide-y divide-border">
-              {navLinks.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => handleNav(link.href)}
-                  className="px-6 py-4 text-left text-sm text-ink-2 hover:text-ink hover:pl-8 transition-all duration-200"
-                >
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper lg:hidden"
+      >
+        <ul className="container-page divide-y divide-line py-2">
+          {navLinks.map((link, i) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[56px] items-center justify-between text-lg font-medium text-ink"
+              >
+                <span>
+                  <span className="mr-3 font-mono text-xs text-ink-4">{String(i + 1).padStart(2, "0")}</span>
                   {link.label}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                </span>
+                <Icon name="arrow-right" size={18} className="text-ink-4" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="container-page pb-8 pt-4">
+          <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary w-full">
+            <Icon name="download" size={16} />
+            Download CV
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }

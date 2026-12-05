@@ -1,277 +1,579 @@
 // src/data/portfolio.ts
+// All portfolio content lives here. Every entry is taken from Kurt's CV (Dec 2026),
+// his project files and READMEs, his public GitHub repositories, or his certificate files.
+// Do not add anything that cannot be backed by one of those sources.
+
 import type {
-  Project, Experience, SkillCategory,
-  Certification, Testimonial, NavLink,
+  Certificate,
+  CareerInterest,
+  Education,
+  ExperienceItem,
+  Honor,
+  NavLink,
+  Profile,
+  Project,
+  SkillGroup,
 } from "@/types";
 
 export const navLinks: NavLink[] = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Blog", href: "#blog" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const techStack: string[] = [
-  "Python", "SQL", "React", "Next.js", "TypeScript",
-  "Power BI", "Tableau", "BigQuery", "dbt", "Airflow",
-  "Snowflake", "Docker", "AWS", "Scikit-learn", "Pandas",
-  "NumPy", "Node.js", "PostgreSQL", "Kafka", "Spark",
+export const profile: Profile = {
+  fullName: "Kurt Russel B. Zarate",
+  preferredName: "Kurt",
+  initials: "KZ",
+  headline: "I find what breaks, measure what matters, and build what’s needed.",
+  summary:
+    "4th-year BSIT student at The National Teachers College, building practical skills through a capstone project, freelance client work, and independent projects in data analysis, quality assurance, and software development.",
+  focusRoles: ["Data Analyst", "Quality Assurance", "Junior Developer"],
+  openTo: "OJT and internship",
+  location: "Manila, Philippines",
+  email: "krzarate.mstz@gmail.com",
+  github: "https://github.com/Kortzyy",
+  // linkedin: "https://www.linkedin.com/in/…", // Add when you are ready to share it.
+  cvPath: "/Kurt-Russel-Zarate-CV.pdf",
+  cvFileName: "Kurt-Russel-Zarate-CV.pdf",
+  photo: {
+    src: "/images/kurt-zarate.webp",
+    alt: "Portrait of Kurt Russel Zarate in a black suit and glasses",
+    width: 900,
+    height: 1350,
+  },
+};
+
+export const aboutParagraphs: string[] = [
+  "I’m Kurt, a 4th-year Bachelor of Science in Information Technology student at The National Teachers College in Manila. Before college, I finished the STEM strand at the same school With Highest Honors.",
+  "My work sits where data, testing, and development meet. On our capstone, RepLiT, I handled data analysis and quality assurance: cleaning and visualizing data, documenting the system, and evaluating it against ISO/IEC 25010:2023 with performance and automated tests.",
+  "In August 2026 I designed and built a point-of-sale and business management system for a water refilling station as a freelance developer, from database security to production deployment. I keep learning through short courses on APIs, system administration, and the ethics of technology.",
 ];
 
-export const skillCategories: SkillCategory[] = [
+export const careerInterests: CareerInterest[] = [
   {
-    category: "Analytics & Data Science",
-    icon: "📊",
-    accent: "violet",
-    skills: [
-      { name: "Python (Pandas, NumPy, Scikit-learn)", level: 95 },
-      { name: "SQL & Advanced Database Design", level: 98 },
-      { name: "Statistical Analysis & A/B Testing", level: 90 },
-      { name: "Machine Learning & Forecasting", level: 82 },
-      { name: "Power BI / Tableau / Looker", level: 92 },
-      { name: "R & Statistical Programming", level: 78 },
-    ],
-    extras: ["Excel", "SPSS", "SAS", "Jupyter", "Plotly", "Seaborn"],
+    role: "Data Analyst",
+    evidence:
+      "Data cleaning, exploratory analysis, and KPI dashboards in Excel, Google Sheets, and Power BI.",
   },
   {
-    category: "Data Engineering",
-    icon: "⚙️",
-    accent: "teal",
-    skills: [
-      { name: "BigQuery · Snowflake · Redshift", level: 88 },
-      { name: "Apache Airflow (ETL/ELT Pipelines)", level: 85 },
-      { name: "dbt (Data Build Tool)", level: 87 },
-      { name: "Apache Spark & Kafka", level: 76 },
-      { name: "AWS · GCP Data Services", level: 82 },
-      { name: "Docker & Container Orchestration", level: 78 },
-    ],
-    extras: ["Terraform", "Databricks", "dlt", "Fivetran", "Airbyte", "Prefect"],
+    role: "Quality Assurance",
+    evidence:
+      "Quality evaluation with ISO/IEC 25010:2023 and TAM; performance and automated testing with Grafana k6 and Firebase Test Lab.",
   },
   {
-    category: "Fullstack Development",
-    icon: "💻",
-    accent: "rose",
-    skills: [
-      { name: "React / Next.js / TypeScript", level: 90 },
-      { name: "Node.js · REST APIs · GraphQL", level: 85 },
-      { name: "PostgreSQL · MongoDB", level: 88 },
-      { name: "Tailwind CSS · UI/UX Design", level: 82 },
-      { name: "CI/CD · GitHub Actions", level: 80 },
-      { name: "Testing (Jest, Playwright)", level: 74 },
+    role: "Junior Developer",
+    evidence:
+      "React, Electron, and Flutter apps on Supabase and PostgreSQL, with role-based access and Row-Level Security.",
+  },
+];
+
+export const education: Education[] = [
+  {
+    period: "2023 – 2027",
+    degree: "Bachelor of Science in Information Technology",
+    school: "The National Teachers College",
+    location: "Quiapo, Manila",
+    note: "4th year",
+  },
+  {
+    period: "2021 – 2023",
+    degree: "Science, Technology, Engineering, and Mathematics (STEM)",
+    school: "The National Teachers College",
+    location: "Quiapo, Manila",
+    note: "Graduated With Highest Honors",
+  },
+];
+
+export const honors: Honor[] = [
+  { title: "Graduated With Highest Honors (STEM)", issuer: "The National Teachers College", year: "2023" },
+  { title: "CHEd Tertiary Education Subsidy (TES)", issuer: "The National Teachers College", year: "2023" },
+];
+
+export const experience: ExperienceItem[] = [
+  {
+    role: "IT System Developer",
+    employmentType: "Freelance / Contractual",
+    organization: "NJ Water Refilling Station",
+    location: "Basista, Pangasinan",
+    period: "August 2026",
+    highlights: [
+      "Designed and developed a cross-platform point-of-sale and business management system for Windows and Android to support daily operations and transaction management.",
+      "Centralized sales, inventory, expenses, delivery schedules, and customer credit records in Supabase and PostgreSQL, synchronized across devices.",
+      "Implemented frontend–backend integration, role-based access control, and PostgreSQL Row-Level Security; handled production deployment, CSV-based archiving, database backups, maintenance, and troubleshooting.",
     ],
-    extras: ["Vue.js", "Prisma", "tRPC", "Redis", "Kubernetes", "Vercel"],
+    stack: ["React", "Vite", "Electron", "Flutter", "Dart", "Supabase", "PostgreSQL"],
+    projectId: "nj-water",
   },
 ];
 
 export const projects: Project[] = [
   {
-    id: "sales-intelligence",
-    title: "Real-Time Sales Intelligence Platform",
-    description:
-      "End-to-end analytics platform ingesting 2M+ daily events from 5 disparate data sources. Surfaced via an interactive React dashboard with drill-through capability and real-time alerting.",
-    impact:
-      "Reduced reporting lag from 24hrs to under 5 minutes. Identified ₱4.2M in revenue leakage across 3 underperforming SKUs.",
-    tags: ["Python", "React", "BigQuery", "Airflow", "PostgreSQL"],
-    tools: ["Python", "dbt", "BigQuery", "Airflow", "React", "TypeScript"],
-    category: "data",
+    id: "replit",
+    name: "RepLiT",
+    subtitle: "Report Location and Incident In Time",
+    context: "Capstone · Team M2STZ",
+    period: "February 2026",
+    status: "Academic project",
+    role: "Data Analyst / Quality Assurance",
+    summary:
+      "An Area-Based GPS Clustering and Progressive User Verification System for Fire Volunteer Organizations in Pasay City.",
+    problem:
+      "Reports of the same fire arrive as separate incidents, responders cannot tell how credible a report is before sending units, and agencies coordinate by phone call and memory.",
+    features: [
+      "Area-Based GPS Clustering turns many reports of one fire into a single incident.",
+      "Progressive User Verification gives every reporter a credibility score.",
+      "Residents within 300 m of a new report are asked to confirm what they see.",
+      "A live map, role-based access for each agency, and an append-only audit log.",
+    ],
+    contributions: [
+      "Gathered, cleaned, and analyzed data in Google Sheets and Power BI for visualization and reporting.",
+      "Wrote and organized technical documentation: use case diagrams, data flow diagrams, IPO models, and database schemas.",
+      "Evaluated software quality and user acceptance using selected ISO/IEC 25010:2023 characteristics and the Technology Acceptance Model.",
+      "Ran performance and automated tests with Grafana k6 and Firebase Test Lab (Robo Test).",
+      "Presented the project at the Arduino Exhibit 2026.",
+    ],
+    stack: ["Google Sheets", "Power BI", "Grafana k6", "Firebase Test Lab", "ISO/IEC 25010:2023", "TAM"],
+    links: [
+      { label: "GitHub repository", href: "https://github.com/M2STZ-Crew/reportwhatslit", kind: "repo" },
+    ],
+    icon: "map",
     featured: true,
-    liveUrl: "#",
-    githubUrl: "#",
-    caseStudyUrl: "#",
   },
   {
-    id: "churn-prediction",
-    title: "Customer Churn Prediction Model",
-    description:
-      "ML pipeline using XGBoost and SHAP explanations to predict customer churn 30 days ahead. Integrated directly into the CRM for proactive outreach scoring.",
-    impact:
-      "Achieved 91% AUC-ROC. Reduced monthly churn rate by 18% within Q1 of deployment through targeted retention campaigns.",
-    tags: ["Python", "Scikit-learn", "XGBoost", "SHAP", "FastAPI"],
-    tools: ["Python", "XGBoost", "SHAP", "Pandas", "FastAPI", "Docker"],
-    category: "ml",
+    id: "nj-water",
+    name: "NJ Water Refilling Station",
+    subtitle: "Point-of-sale and business management system",
+    context: "Client project · Solo · Freelance",
+    period: "August 2026",
+    status: "In use · Maintained",
+    role: "IT System Developer (sole developer)",
+    summary:
+      "A cross-platform POS and management system for a water refilling station in Basista, Pangasinan, running on a Windows PC at the counter and on Android.",
+    problem:
+      "The station needed one system for sales, inventory, expenses, delivery schedules, and customer credit, shared between the counter PC and Android devices.",
+    features: [
+      "Point of sale for Windows (Electron) and Android (Flutter), backed by one Supabase database.",
+      "Admin and Cashier roles, enforced in the database with PostgreSQL Row-Level Security.",
+      "Customer credit (utang) ledger: every charge and payment is its own entry, so balances are calculated, never edited by hand.",
+      "One-time and recurring delivery schedules.",
+      "Inventory and expense tracking, CSV-based archiving, and database backups.",
+    ],
+    contributions: [
+      "Designed the database schema and access policies, and built the desktop and mobile apps on my own.",
+      "Handled production deployment, maintenance, and troubleshooting for the client.",
+    ],
+    stack: ["React", "Vite", "Electron", "Tailwind CSS", "Flutter", "Dart", "Supabase", "PostgreSQL"],
+    links: [],
+    linkNote: "Source code is private at the client’s request.",
+    icon: "receipt",
     featured: true,
-    githubUrl: "#",
-    caseStudyUrl: "#",
   },
   {
-    id: "etl-pipeline",
-    title: "E-Commerce Data Warehouse & ETL",
-    description:
-      "Designed a fully automated data warehouse consolidating Shopify, Google Ads, Meta Ads, and 3PL fulfillment data. Modeled with dbt and orchestrated by Airflow.",
-    impact:
-      "Cut analyst query time by 70%. Enabled self-serve analytics for 12 non-technical stakeholders via a Looker dashboard.",
-    tags: ["SQL", "dbt", "Airflow", "Snowflake", "Looker"],
-    tools: ["SQL", "dbt", "Airflow", "Snowflake", "Python", "Looker"],
-    category: "data",
-    githubUrl: "#",
-    caseStudyUrl: "#",
-  },
-  {
-    id: "financial-forecast",
-    title: "Financial Forecasting Model",
-    description:
-      "Time-series revenue forecasting using Facebook Prophet and ARIMA ensemble, with automated monthly retraining. Published to Power BI for executive reporting.",
-    impact:
-      "Forecast accuracy of ±4.3% vs previous manual estimate of ±18%. Directly informed $2M budget allocation decision.",
-    tags: ["Python", "Prophet", "ARIMA", "Power BI", "Azure"],
-    tools: ["Python", "Prophet", "ARIMA", "Power BI", "Azure ML"],
-    category: "ml",
-    caseStudyUrl: "#",
-  },
-  {
-    id: "patient-portal",
-    title: "Healthcare Analytics Patient Portal",
-    description:
-      "HIPAA-compliant fullstack patient portal with embedded analytics: appointment trends, lab result visualizations, and personalized health score dashboards.",
-    impact:
-      "Served 10,000+ active patients. Reduced call-center load by 34% through self-serve lab result access and appointment scheduling.",
-    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "AWS"],
-    tools: ["Next.js", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "AWS"],
-    category: "web",
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    id: "marketing-attribution",
-    title: "Multi-Touch Marketing Attribution",
-    description:
-      "Built a Shapley value-based attribution model connecting ad spend (Google, Meta, TikTok), CRM conversions, and web session data. Delivered via Tableau dashboard.",
-    impact:
-      "Helped reallocate ₱18M in ad budget. Increased ROAS by 2.4× in 60 days by shifting spend from last-touch to top-of-funnel channels.",
-    tags: ["Python", "SQL", "Tableau", "Shapley", "BigQuery"],
-    tools: ["Python", "SQL", "BigQuery", "Tableau", "Shapley Values"],
-    category: "data",
-    caseStudyUrl: "#",
-  },
-];
-
-export const experiences: Experience[] = [
-  {
-    id: "techcorp",
-    role: "Senior Data Analyst",
-    company: "TechCorp Philippines",
-    period: "2021 — Present",
-    current: true,
-    description:
-      "Lead analytics strategy for a cross-functional team serving product, finance, and operations. Own the company's entire data platform.",
-    achievements: [
-      "Built the company's first centralised data platform on BigQuery + dbt, reducing ad-hoc query costs by 60%",
-      "Designed and shipped a real-time executive dashboard that replaced 3 separate weekly reports",
-      "Mentored 2 junior analysts; established coding standards and a peer-review process for all SQL",
-    ],
-    stack: ["BigQuery", "dbt", "Looker", "Python", "Airflow", "React"],
-  },
-  {
-    id: "databridge",
-    role: "Data Engineer & Fullstack Developer",
-    company: "DataBridge Inc.",
-    period: "2017 — 2021",
-    description:
-      "Designed and delivered analytics-driven web applications for enterprise clients across retail, banking, and logistics.",
-    achievements: [
-      "Architected a microservices data ingestion layer handling 50K daily active users across 6 client platforms",
-      "Led migration from a monolithic Oracle warehouse to Snowflake — reduced compute costs by 45%",
-      "Delivered 14 client projects on time and under budget over 4 years",
-    ],
-    stack: ["React", "Node.js", "PostgreSQL", "Snowflake", "AWS", "Docker"],
-  },
-  {
-    id: "globalmart",
-    role: "Business Intelligence Developer",
-    company: "GlobalMart Group",
-    period: "2013 — 2017",
-    description:
-      "Owned the BI stack for Southeast Asia retail operations — from ETL pipelines to C-suite dashboards.",
-    achievements: [
-      "Automated weekly KPI reporting across 60+ stores, saving 12 analyst-hours per week",
-      "Built a sell-through prediction model in Excel VBA that improved inventory accuracy by 23%",
-      "First data hire at the company; built the analytics function from scratch",
-    ],
-    stack: ["SQL Server", "SSRS", "Power BI", "Excel VBA", "SSIS"],
-  },
-  {
-    id: "pixelhouse",
-    role: "Junior Web Developer",
-    company: "PixelHouse Studio",
-    period: "2009 — 2013",
-    description:
-      "Built marketing sites, e-commerce integrations, and CMS solutions for SME clients across Metro Manila.",
-    achievements: [
-      "Delivered 30+ client websites using PHP, MySQL, and WordPress",
-      "Built first analytics dashboard — a custom PHP/MySQL sales report for a retail client",
-      "Promoted to team lead in year 2, managing 2 junior developers",
-    ],
-    stack: ["PHP", "MySQL", "jQuery", "WordPress", "HTML/CSS"],
-  },
-];
-
-export const certifications: Certification[] = [
-  { title: "AWS Certified Solutions Architect", issuer: "Amazon Web Services", year: "2023", icon: "☁️" },
-  { title: "Google Professional Data Engineer", issuer: "Google Cloud", year: "2022", icon: "📊" },
-  { title: "Microsoft Power BI Data Analyst (PL-300)", issuer: "Microsoft", year: "2022", icon: "📈" },
-  { title: "Meta Frontend Developer Professional", issuer: "Meta / Coursera", year: "2021", icon: "🧠" },
-  { title: "dbt Analytics Engineering", issuer: "dbt Labs", year: "2021", icon: "⚙️" },
-  { title: "Google Data Analytics Certificate", issuer: "Google / Coursera", year: "2020", icon: "🎓" },
-];
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Alex didn't just rebuild our pipeline — he changed how we think about data. Analysts are finally spending time on insight, not wrangling. The impact was immediate and measurable.",
-    name: "Maria Jose Santos",
-    role: "Head of Product",
-    company: "RetailCo PH",
-    initials: "MJ",
-  },
-  {
-    quote:
-      "Not just a developer — a genuine thought partner. Alex helped us define the metrics that actually mattered for our growth stage, then built the tools to track them. Invaluable.",
-    name: "Ryan Lim",
-    role: "Co-Founder & CEO",
-    company: "Fintech Startup",
-    initials: "RL",
-  },
-  {
-    quote:
-      "The attribution dashboard Alex delivered changed how we spend our media budget. Within 60 days, our ROAS doubled. That's the clearest ROI I've ever seen from a data project.",
-    name: "Christine Go",
-    role: "VP of Marketing",
-    company: "HealthCare Corp",
-    initials: "CG",
-  },
-];
-
-export const blogPosts = [
-  {
-    id: "shapley-attribution",
-    title: "Why Last-Touch Attribution is Lying to Your CFO",
+    id: "nj-water-sales",
+    name: "NJ Water Real-Time Sales Intelligence Platform",
+    subtitle: "Sales dashboards and KPI reporting",
+    context: "Data analytics project",
+    period: "September 2026",
+    role: "Data Analyst",
     summary:
-      "Most companies still measure marketing ROI with last-touch models. Here's why Shapley values give a fairer picture — and how to implement them in Python in under 50 lines.",
-    date: "March 2024",
-    readTime: "8 min read",
-    tag: "Analytics",
-    tagColor: "violet" as const,
+      "Interactive sales dashboards with KPI tracking that consolidate business data to monitor sales performance, revenue, and profitability.",
+    features: [
+      "KPI dashboards for sales performance, revenue, and profit.",
+      "Daily, weekly, and monthly reports with sales comparisons and automated functions.",
+      "Data-driven recommendations based on sales trends and performance metrics.",
+    ],
+    contributions: [
+      "Built the dashboards and reports in Microsoft Excel and Google Sheets.",
+      "Analyzed sales trends, revenue, and profit, and turned the findings into business recommendations.",
+    ],
+    stack: ["Microsoft Excel", "Google Sheets"],
+    links: [],
+    icon: "chart",
   },
   {
-    id: "dbt-patterns",
-    title: "5 dbt Patterns I Wish I Knew Earlier",
+    id: "calculator",
+    name: "Calculator Web & Mobile",
+    subtitle: "Eight calculators on the web, Android, and iOS",
+    context: "Personal project · Solo",
+    period: "2026 · rebuilt from my 2024 team project",
+    status: "Completed",
+    role: "Developer",
     summary:
-      "After 3 years of building production dbt projects, these are the patterns that saved my team from data model hell: incremental models, custom generic tests, and more.",
-    date: "January 2024",
-    readTime: "6 min read",
-    tag: "Engineering",
-    tagColor: "teal" as const,
+      "A rebuild of the web-based scientific calculator I led as a team final project in 2024: a framework-free web app and a matching Flutter app with the same eight calculators and the same results.",
+    problem:
+      "Everyday calculations and unit conversions are usually spread across several apps; this puts eight of them in one app that also works offline, apart from live currency rates.",
+    features: [
+      "Standard, Scientific, Programmer, Currency, Temperature, BMI, Speed, and Time calculators.",
+      "Live exchange rates from the Frankfurter API; offline, the mobile app shows the last saved rate with its date.",
+      "History panel, full keyboard support, labelled controls, visible focus, and reduced-motion support.",
+      "Mobile results are checked against the web app’s own output with automated parity tests.",
+    ],
+    contributions: [
+      "Designed and built both apps, including the design system, keypad logic, and tests.",
+    ],
+    stack: ["HTML5", "CSS3", "JavaScript (ES6+)", "Flutter", "Dart", "Frankfurter API"],
+    links: [
+      { label: "Live demo", href: "https://calculatorweb-2024.vercel.app", kind: "live" },
+      { label: "Web repository", href: "https://github.com/Kortzyy/CalculatorWeb-2024", kind: "repo" },
+      { label: "Mobile repository", href: "https://github.com/Kortzyy/CalculatorMobile-2024", kind: "repo" },
+    ],
+    image: {
+      src: "/images/projects/calculator-web.webp",
+      alt: "Scientific mode of the Calculator web app, with the calculator list on the left and the History panel on the right",
+      width: 1600,
+      height: 1000,
+    },
+    icon: "calculator",
   },
   {
-    id: "stakeholder-comms",
-    title: "The One Skill That Separates Good Analysts from Great Ones",
+    id: "renebot",
+    name: "RENEBOT",
+    subtitle: "IoT-based remote control car",
+    context: "Team project",
+    period: "July 2026",
+    role: "Hardware Engineer Assistant",
     summary:
-      "It's not SQL. It's not Python. It's knowing how to tell a story with numbers that makes a decision-maker act. Here's the framework I use for every presentation.",
-    date: "November 2023",
-    readTime: "5 min read",
-    tag: "Career",
-    tagColor: "rose" as const,
+      "A remote control robot car built on an Arduino Uno with DC motors, motor driver boards, and sensor modules for navigation.",
+    features: [
+      "Arduino Uno controller with DC motors and motor driver boards.",
+      "Sensor modules aligned for robot navigation.",
+      "Battery-powered, with switches and voltage regulators for power distribution.",
+    ],
+    contributions: [
+      "Assembled the robotic chassis and integrated the DC motors, motor driver boards, sensor modules, and Arduino Uno.",
+      "Configured power distribution: battery packs, switches, and voltage regulators.",
+      "Tested and troubleshot circuit connections and sensor alignment.",
+      "Presented the project at the Arduino Exhibit 2026.",
+    ],
+    stack: ["Arduino Uno", "DC motors", "Motor drivers", "Sensor modules"],
+    links: [{ label: "Project site", href: "https://train-grit-65725408.figma.site/", kind: "site" }],
+    icon: "chip",
   },
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Data analysis",
+    description: "From raw records to findings someone can act on.",
+    items: [
+      { name: "Data organization" },
+      { name: "Data cleaning", usedIn: "RepLiT" },
+      { name: "Data visualization", usedIn: "RepLiT" },
+      { name: "Data interpretation" },
+      { name: "Exploratory data analysis (EDA)" },
+      { name: "Statistical analysis" },
+    ],
+  },
+  {
+    title: "Analytical tools",
+    description: "Where the analysis and dashboards are built.",
+    items: [
+      { name: "Microsoft Excel", usedIn: "NJ Water sales dashboards" },
+      { name: "Google Sheets", usedIn: "RepLiT, NJ Water sales dashboards" },
+      { name: "Power BI", usedIn: "RepLiT" },
+    ],
+  },
+  {
+    title: "Quality assurance & testing",
+    description: "Checking that software works, performs, and is accepted by its users.",
+    items: [
+      { name: "ISO/IEC 25010:2023 quality evaluation", usedIn: "RepLiT" },
+      { name: "Technology Acceptance Model (TAM)", usedIn: "RepLiT" },
+      { name: "Grafana k6 (performance testing)", usedIn: "RepLiT" },
+      { name: "Firebase Test Lab (Robo Test)", usedIn: "RepLiT" },
+      { name: "Lighthouse" },
+      { name: "System documentation: use case, DFD, IPO", usedIn: "RepLiT" },
+    ],
+  },
+  {
+    title: "Programming languages",
+    description: "Languages from my CV, with the projects I used them in.",
+    items: [
+      { name: "JavaScript", usedIn: "NJ Water POS, Calculator" },
+      { name: "Dart", usedIn: "NJ Water POS, Calculator" },
+      { name: "Python" },
+    ],
+  },
+  {
+    title: "Frameworks & platforms",
+    description: "For desktop, mobile, and web apps.",
+    items: [
+      { name: "React", usedIn: "NJ Water POS" },
+      { name: "Electron", usedIn: "NJ Water POS" },
+      { name: "Flutter", usedIn: "NJ Water POS, Calculator" },
+      { name: "Vite", usedIn: "NJ Water POS" },
+    ],
+  },
+  {
+    title: "Databases & backend services",
+    description: "Data storage, security, and synchronization.",
+    items: [
+      { name: "Supabase", usedIn: "NJ Water POS" },
+      { name: "PostgreSQL (RBAC, Row-Level Security)", usedIn: "NJ Water POS" },
+      { name: "MySQL" },
+    ],
+  },
+  {
+    title: "Development tools",
+    description: "Everyday tools for building and testing.",
+    items: [
+      { name: "Visual Studio Code" },
+      { name: "Android Studio" },
+      { name: "Claude" },
+      { name: "ChatGPT" },
+    ],
+  },
+];
+
+const coursera = "Coursera";
+
+export const certificates: Certificate[] = [
+  {
+    id: "packt-microservices-spring-boot",
+    title: "Foundations of Microservices and REST APIs with Spring Boot",
+    issuer: "Packt",
+    platform: coursera,
+    date: "Dec 4, 2026",
+    sortDate: "2026-12-04",
+    category: "course",
+    topics: ["Microservices", "REST APIs", "Spring Boot"],
+    verifyUrl: "https://coursera.org/verify/AKFUW04IKJRQ",
+    image: "packt-microservices-spring-boot",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "coursera-deib-fundamentals",
+    title: "Fundamentals of Diversity, Equity, Inclusion, and Belonging",
+    issuer: "Coursera",
+    platform: coursera,
+    date: "Nov 28, 2026",
+    sortDate: "2026-11-28",
+    category: "course",
+    topics: ["DEIB fundamentals"],
+    verifyUrl: "https://coursera.org/verify/CPRDID4T4LEY",
+    image: "coursera-deib-fundamentals",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "board-infinity-restful-apis-node-express",
+    title: "Building RESTful APIs with Node.js and Express",
+    issuer: "Board Infinity",
+    platform: coursera,
+    date: "Nov 20, 2026",
+    sortDate: "2026-11-20",
+    category: "course",
+    topics: ["REST APIs", "Node.js", "Express"],
+    verifyUrl: "https://coursera.org/verify/AKXFXO0TK5WJ",
+    image: "board-infinity-restful-apis-node-express",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "uva-darden-digital-transformation",
+    title: "Introduction to Digital Transformation Part 1",
+    issuer: "University of Virginia Darden School Foundation",
+    platform: coursera,
+    date: "Nov 20, 2026",
+    sortDate: "2026-11-20",
+    category: "course",
+    topics: ["Digital transformation"],
+    verifyUrl: "https://coursera.org/verify/KPFPVI5ZDJDY",
+    image: "uva-darden-digital-transformation",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "jhu-decision-making-ethical-reasoning",
+    title: "Decision Making and Ethical Reasoning",
+    issuer: "Johns Hopkins University",
+    platform: coursera,
+    date: "Oct 30, 2026",
+    sortDate: "2026-10-30",
+    category: "course",
+    topics: ["Decision making", "Ethical reasoning"],
+    verifyUrl: "https://coursera.org/verify/VNB35RVNCUUV",
+    image: "jhu-decision-making-ethical-reasoning",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "codio-api-development",
+    title: "API Development",
+    issuer: "Codio",
+    platform: coursera,
+    date: "Oct 21, 2026",
+    sortDate: "2026-10-21",
+    category: "course",
+    topics: ["API development"],
+    verifyUrl: "https://coursera.org/verify/IT29WYK5MWQA",
+    image: "codio-api-development",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "edureka-getting-started-with-apis",
+    title: "Getting Started with APIs",
+    issuer: "Edureka",
+    platform: coursera,
+    date: "Sep 24, 2026",
+    sortDate: "2026-09-24",
+    category: "course",
+    topics: ["APIs"],
+    verifyUrl: "https://coursera.org/verify/74UJ0Y838CO9",
+    image: "edureka-getting-started-with-apis",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "notre-dame-ethics-of-technology",
+    title: "Ethics of Technology",
+    issuer: "University of Notre Dame",
+    platform: coursera,
+    date: "Aug 30, 2026",
+    sortDate: "2026-08-30",
+    category: "course",
+    topics: ["Technology ethics"],
+    verifyUrl: "https://coursera.org/verify/XA0U0UWMF25J",
+    image: "notre-dame-ethics-of-technology",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "ibm-operating-systems",
+    title: "Operating Systems: Overview, Administration, and Security",
+    issuer: "IBM",
+    platform: coursera,
+    date: "Apr 30, 2026",
+    sortDate: "2026-04-30",
+    category: "course",
+    topics: ["Operating systems", "System administration", "OS security"],
+    verifyUrl: "https://coursera.org/verify/K3V0UQDHFYMZ",
+    image: "ibm-operating-systems",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "google-system-administration",
+    title: "System Administration and IT Infrastructure Services",
+    issuer: "Google",
+    platform: coursera,
+    date: "Mar 28, 2026",
+    sortDate: "2026-03-28",
+    category: "course",
+    topics: ["System administration", "IT infrastructure services"],
+    verifyUrl: "https://coursera.org/verify/E0RM8VTQ0SKJ",
+    image: "google-system-administration",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "arduino-exhibit-2026",
+    title: "Arduino Exhibit 2026 — Presenter (RepLiT and RENEBOT)",
+    issuer: "NTC Library and Computer Society",
+    date: "2026",
+    sortDate: "2026-01-01",
+    category: "training",
+    topics: ["Project presentation", "RepLiT", "RENEBOT"],
+  },
+  {
+    id: "m2stz-best-portfolio-award",
+    title: "Best Portfolio — Code for Impact: The SDG Innovation Lab",
+    issuer: "National Teachers College, School of Arts, Sciences, and Technology",
+    date: "Mar 26, 2026",
+    sortDate: "2026-03-26",
+    category: "award",
+    topics: ["Clean code", "Back-end logic"],
+    image: "m2stz-best-portfolio-award",
+    imageSize: { width: 1600, height: 1131 },
+    note: "Team award, conferred on team M2STZ.",
+  },
+  {
+    id: "m2stz-integrity-award",
+    title: "Integrity Award — Code for Impact: The SDG Innovation Lab",
+    issuer: "National Teachers College, School of Arts, Sciences, and Technology",
+    date: "Mar 26, 2026",
+    sortDate: "2026-03-26",
+    category: "award",
+    topics: ["Clean code", "Back-end logic"],
+    image: "m2stz-integrity-award",
+    imageSize: { width: 1600, height: 1131 },
+    note: "Team award, conferred on team M2STZ.",
+  },
+  {
+    id: "ntc-code-for-impact-csharp",
+    title: "Code for Impact: The SDG Innovation Lab — Certificate of Participation",
+    issuer: "National Teachers College, School of Arts, Sciences, and Technology",
+    date: "Mar 26, 2026",
+    sortDate: "2026-03-26",
+    category: "training",
+    topics: ["C#", "SDG-focused software"],
+    image: "ntc-code-for-impact-csharp",
+    imageSize: { width: 1600, height: 1131 },
+  },
+  {
+    id: "eskwelabs-bpi-datawave-module-3",
+    title: "BPI DATA Wave 2025 Learning Sprint Module 3: Performance Evaluation & Presentation Coaching",
+    issuer: "Eskwelabs",
+    date: "Aug 8, 2025",
+    sortDate: "2025-08-08",
+    category: "training",
+    topics: ["Performance evaluation", "Presentation"],
+    image: "eskwelabs-bpi-datawave-module-3",
+    imageSize: { width: 1500, height: 844 },
+  },
+  {
+    id: "eskwelabs-bpi-datawave-module-2",
+    title: "BPI DATA Wave 2025 Learning Sprint Module 2: Solution Blueprint & AI Architecture",
+    issuer: "Eskwelabs",
+    date: "Jul 22, 2025",
+    sortDate: "2025-07-22",
+    category: "training",
+    topics: ["Solution blueprint", "AI architecture"],
+    image: "eskwelabs-bpi-datawave-module-2",
+    imageSize: { width: 1500, height: 844 },
+  },
+  {
+    id: "eskwelabs-bpi-datawave-module-1",
+    title: "BPI DATA Wave 2025 Learning Sprint Module 1: Human-Centered Market Research & Ideation",
+    issuer: "Eskwelabs",
+    date: "Jul 11, 2025",
+    sortDate: "2025-07-11",
+    category: "training",
+    topics: ["Market research", "Ideation"],
+    image: "eskwelabs-bpi-datawave-module-1",
+    imageSize: { width: 1500, height: 844 },
+  },
+  {
+    id: "ntc-opencv-seminar-2025",
+    title: "Fundamentals of OpenCV: Essential Concepts & Applications",
+    issuer: "National Teachers College — Library and Computer Society",
+    date: "May 21, 2025",
+    sortDate: "2025-05-21",
+    category: "training",
+    topics: ["OpenCV", "Computer vision"],
+    image: "ntc-opencv-seminar-2025",
+    imageSize: { width: 1600, height: 1236 },
+  },
+  {
+    id: "naipdc-bootcamp-2025",
+    title: "National AI Prompt Design Challenge (NAIPDC) Bootcamp Philippines 2025",
+    issuer: "Straits Interactive",
+    date: "2025",
+    sortDate: "2025-01-01",
+    category: "training",
+    topics: ["AI prompt design"],
+    image: "naipdc-bootcamp-2025",
+    imageSize: { width: 1600, height: 1131 },
+  },
+];
+
+/** Technical courses shown as "Recent coursework" in the Skills section (ids from `certificates`). */
+export const recentCourseworkIds: string[] = [
+  "packt-microservices-spring-boot",
+  "board-infinity-restful-apis-node-express",
+  "codio-api-development",
+  "edureka-getting-started-with-apis",
+];
+
+export const certificateCategories: { value: "all" | Certificate["category"]; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "course", label: "Online courses" },
+  { value: "training", label: "Bootcamps & events" },
+  { value: "award", label: "Awards" },
 ];

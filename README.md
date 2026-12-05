@@ -1,152 +1,137 @@
-# Alex Rivera — Portfolio Website
-### Built with Next.js 14 · TypeScript · Tailwind CSS · Framer Motion
+# Kurt Russel B. Zarate · Portfolio
+
+Personal portfolio of **Kurt Russel B. Zarate**, a 4th-year BSIT student at The National Teachers College,
+focused on data analysis, quality assurance, and junior development. Open to OJT and internship.
+
+Built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**. It is a single static page with
+no animation libraries; the only runtime dependencies are Next.js, React, `clsx`, and `tailwind-merge`.
 
 ---
 
-## 📁 Project File Structure
+## Run it locally
 
-```
-portfolio/
-│
-├── public/                          # Static assets
-│   └── photo.jpg                    # ← Put your photo here
-│
-├── src/
-│   ├── app/
-│   │   ├── globals.css              # Global styles, Tailwind directives, fonts
-│   │   ├── layout.tsx               # Root layout with <head> metadata
-│   │   └── page.tsx                 # Main page — assembles all sections
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   │   └── Navbar.tsx           # Fixed nav with scroll effect + mobile drawer
-│   │   │
-│   │   ├── ui/
-│   │   │   └── FadeIn.tsx           # Reusable: FadeIn, SectionLabel, Badge, Pill
-│   │   │
-│   │   └── sections/
-│   │       ├── Hero.tsx             # Hero: typewriter, particle bg, counter stats
-│   │       ├── Marquee.tsx          # Scrolling tech stack belt
-│   │       ├── About.tsx            # About: photo, bio, info pills
-│   │       ├── Skills.tsx           # Skills: tabbed panels + animated bars
-│   │       ├── Projects.tsx         # Projects: filterable grid with impact callouts
-│   │       ├── Experience.tsx       # Experience timeline + Certs + Testimonials
-│   │       ├── Blog.tsx             # Blog / Case studies grid
-│   │       └── Contact.tsx          # Contact form + Footer
-│   │
-│   ├── data/
-│   │   └── portfolio.ts             # ← ALL your content lives here (edit this!)
-│   │
-│   ├── types/
-│   │   └── index.ts                 # TypeScript interfaces for all data
-│   │
-│   └── lib/
-│       └── utils.ts                 # cn() utility for Tailwind class merging
-│
-├── package.json
-├── tsconfig.json
-├── tailwind.config.ts
-├── postcss.config.js
-├── next.config.js
-└── README.md
-```
+You need Node.js 18.17 or newer (Node 20 or 22 is recommended).
 
----
-
-## 🚀 Getting Started
-
-### 1. Install dependencies
 ```bash
-npm install
-```
-
-### 2. Run development server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000)
-
-### 3. Build for production
-```bash
-npm run build
-npm start
+npm install        # install dependencies
+npm run dev        # start the dev server at http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
+npm run lint       # ESLint (next/core-web-vitals)
+npm run type-check # TypeScript, no output files
 ```
 
 ---
 
-## ✏️ How to Personalise
+## Where things live
 
-### Replace placeholder content
-All content is in **one file**: `src/data/portfolio.ts`
+```
+public/
+├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
+├── images/kurt-zarate.webp       # portrait in the hero
+├── images/projects/              # project screenshots (calculator-web.webp so far)
+└── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
-Edit:
-- Your name, title, bio in the Hero and About sections
-- Projects array with your real projects + GitHub/live links
-- Experience timeline with your roles
-- Certifications you've earned
-- Testimonials from LinkedIn recommendations
-
-### Add your photo
-1. Save your photo as `public/photo.jpg`
-2. In `src/components/sections/About.tsx`, find the comment:
-   ```tsx
-   {/* Replace this div with an <img> tag when you have your real photo */}
-   ```
-3. Replace the inner div with:
-   ```tsx
-   <img
-     src="/photo.jpg"
-     alt="Your Name"
-     className="w-full h-full object-cover object-top"
-   />
-   ```
-
-### Change your color accent
-In `tailwind.config.ts`, update the `violet` color values to match your preference.
-
----
-
-## 🌐 Deployment (Free)
-
-### Vercel (Recommended — 1 click)
-1. Push this repo to GitHub
-2. Go to [vercel.com](https://vercel.com) → Import project
-3. Vercel auto-detects Next.js — click Deploy
-4. Add your custom domain for ~$12/year
-
-### Netlify
-```bash
-npm run build
-# Upload the .next folder or connect your GitHub repo
+src/
+├── data/portfolio.ts             # ALL text content: profile, about, experience,
+│                                 # projects, skills, certificates. Edit this file.
+├── types/index.ts                # TypeScript types for the data
+├── app/
+│   ├── layout.tsx                # fonts, page title, description, social preview tags
+│   ├── page.tsx                  # puts the sections in order
+│   ├── globals.css               # base styles, buttons, focus ring, reveal animation
+│   ├── icon.svg                  # browser tab icon (KZ monogram)
+│   └── opengraph-image.tsx       # link-preview image, generated at build time
+└── components/
+    ├── layout/Navbar.tsx         # sticky header, scroll spy, mobile menu
+    ├── sections/                 # Hero, About, Experience, Projects, ProjectCover,
+    │                             # Skills, Certificates, Contact (+ Footer)
+    └── ui/                       # Icon set, Section wrapper and tags, RevealObserver
 ```
 
 ---
 
-## 🛠 Tech Stack
+## Common updates
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Animations | Framer Motion |
-| Intersection | react-intersection-observer |
-| Fonts | Cabinet Grotesk + Satoshi (via Fontshare) + Fira Code |
-| Deployment | Vercel (recommended) |
-| Database | None needed ✓ |
+### Replace a placeholder project cover with a real screenshot
+
+Projects without an `image` show a neutral placeholder (grid and icon). To use a screenshot:
+
+1. Save it as WebP in `public/images/projects/`, about **1600 × 1000** (16:10), under ~150 KB.
+   Remove any private data first (customer names, phone numbers, keys).
+2. In `src/data/portfolio.ts`, add an `image` to that project:
+
+```ts
+image: {
+  src: "/images/projects/replit-dashboard.webp",
+  alt: "Short description of what the screenshot shows",
+  width: 1600,
+  height: 1000,
+},
+```
+
+The cover switches automatically. Keep the `alt` text short and specific, for example
+"RepLiT incident report form on Android".
+
+### Add your LinkedIn
+
+In `profile` (top of `src/data/portfolio.ts`), uncomment the `linkedin` line and paste your URL.
+The Contact section and the footer show the LinkedIn button only when this is set.
+
+### Update the CV
+
+Replace `public/Kurt-Russel-Zarate-CV.pdf` with the new PDF, keeping the same file name.
+If you rename it, update `cvPath` and `cvFileName` in `profile`.
+Note: the CV PDF itself contains your phone number. The website shows only your email.
+
+### Add a certificate
+
+1. Export the certificate image (PNG/JPG) and save two WebP files in `public/certificates/`:
+   `my-cert.webp` (max 1600 px on the long side) and `my-cert-thumb.webp` (max 640 px).
+2. Add an entry to `certificates` in `src/data/portfolio.ts`:
+
+```ts
+{
+  id: "my-cert",
+  title: "Exact title from the certificate",
+  issuer: "Issuing organization",
+  platform: "Coursera",            // optional
+  date: "Jan 15, 2027",            // shown on the card
+  sortDate: "2027-01-15",          // used for newest-first sorting
+  category: "course",              // "course" | "training" | "award"
+  topics: ["Topic one", "Topic two"],
+  verifyUrl: "https://coursera.org/verify/XXXXXXXX", // only if it has one
+  image: "my-cert",                 // file name without .webp; leave out for text-only
+  imageSize: { width: 1600, height: 1236 },
+},
+```
+
+### Set the live site URL (for link previews)
+
+When the site is deployed, set the environment variable `NEXT_PUBLIC_SITE_URL` to its address
+(for example `https://your-domain.com`) so link previews on Messenger, LinkedIn, etc. use absolute URLs.
+Without it, `next build` prints a `metadataBase` warning. It is harmless for local use.
 
 ---
 
-## 📋 Sections Checklist
+## Design notes
 
-- [x] Hero — typewriter code, animated counters, floating chips
-- [x] Marquee — scrolling tech stack belt
-- [x] About — photo frame, bio, info pills, resume download
-- [x] Skills — 3-tab panel with animated progress bars
-- [x] Projects — filterable grid (All / Data / ML / Web) with impact callouts
-- [x] Experience — vertical timeline with achievement bullets
-- [x] Certifications — list with verified checkmarks
-- [x] Testimonials — star-rated client quotes
-- [x] Blog — case study / article cards (3 placeholder posts)
-- [x] Contact — form with send state + 4 social channels
-- [x] Footer — minimal with social links
+- **Style:** a light "technical dossier" look: IBM Plex Sans for text, JetBrains Mono for labels, one blue
+  accent (`#1D4ED8`), thin rules, and 4–6 px corners. Colors are tokens in `tailwind.config.ts`.
+- **Accessibility:** skip link, visible focus ring, keyboard-friendly mobile menu and certificate viewer,
+  44 px touch targets, text contrast at WCAG AA or better, and reduced-motion support.
+  Content is readable even with JavaScript turned off.
+- **Performance:** fonts are self-hosted by `next/font` at build time; images are pre-compressed WebP.
+- **Honest content:** only information from the CV, the project repositories, and their documentation.
+  Team projects say they are team projects and list Kurt's own part. Links appear only where a public
+  repository or live site exists.
+
+---
+
+## Security note
+
+This project uses **Next.js 14.2.35**, the last release of the 14.x line. Newer security fixes ship only for
+Next.js 15.5 and later (`npm audit` lists them). The site has no server actions, API routes, or rewrites, and
+`next.config.js` turns off the image optimizer (`images.unoptimized: true`), which closes the `/_next/image`
+endpoint that the most severe advisories target. Upgrading to a supported Next.js version is still recommended
+as a separate step.

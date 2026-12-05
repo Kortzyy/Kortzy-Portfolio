@@ -1,31 +1,29 @@
 // src/app/page.tsx
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import MarqueeBelt from "@/components/sections/Marquee";
 import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
-import { Experience, Certifications, Testimonials } from "@/components/sections/Experience";
-import Blog from "@/components/sections/Blog";
+import Skills from "@/components/sections/Skills";
+import Certificates from "@/components/sections/Certificates";
 import { Contact, Footer } from "@/components/sections/Contact";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
-        <MarqueeBelt />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
-        <Certifications />
-        <Testimonials />
-        <Blog />
+        <Projects />
+        <Skills />
+        <Certificates />
         <Contact />
       </main>
       <Footer />
+      <RevealObserver />
     </>
   );
 }
