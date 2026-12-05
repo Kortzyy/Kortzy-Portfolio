@@ -10,7 +10,8 @@ no animation libraries; the only runtime dependencies are Next.js, React, `clsx`
 
 ## Run it locally
 
-You need Node.js 18.17 or newer (Node 20 or 22 is recommended).
+You need Node.js 18.17 or newer; Node 24 is recommended. `package.json` asks Vercel for Node 24
+(`"engines": { "node": "24.x" }`), so on Node 20 or 22 npm prints an `EBADENGINE` warning that you can ignore.
 
 ```bash
 npm install        # install dependencies
@@ -20,6 +21,21 @@ npm start          # serve the production build
 npm run lint       # ESLint (next/core-web-vitals)
 npm run type-check # TypeScript, no output files
 ```
+
+---
+
+## Deploy on Vercel
+
+You don't need to run anything locally: Vercel installs the dependencies and builds the site on its servers.
+
+1. Push the code to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new), choose **Import** next to `Kortzy-Portfolio`, and select **Deploy**.
+   Vercel detects Next.js and uses Node 24 from `package.json`. No settings or environment variables are needed.
+3. Every push to `main` deploys again. Pull requests get their own preview link.
+
+To deploy without GitHub, drag the project folder (or a `.zip` of it, without `node_modules` and `.next`)
+onto [vercel.com/drop](https://vercel.com/drop) while signed in. That project isn't connected to Git,
+so each update needs a new drop.
 
 ---
 
@@ -38,6 +54,7 @@ src/
 ├── types/index.ts                # TypeScript types for the data
 ├── app/
 │   ├── layout.tsx                # fonts, page title, description, social preview tags
+│   ├── fonts/                    # IBM Plex Sans + JetBrains Mono (woff2) and their licenses
 │   ├── page.tsx                  # puts the sections in order
 │   ├── globals.css               # base styles, buttons, focus ring, reveal animation
 │   ├── icon.svg                  # browser tab icon (KZ monogram)
@@ -108,9 +125,9 @@ Note: the CV PDF itself contains your phone number. The website shows only your 
 
 ### Set the live site URL (for link previews)
 
-When the site is deployed, set the environment variable `NEXT_PUBLIC_SITE_URL` to its address
-(for example `https://your-domain.com`) so link previews on Messenger, LinkedIn, etc. use absolute URLs.
-Without it, `next build` prints a `metadataBase` warning. It is harmless for local use.
+On Vercel, link previews (Messenger, LinkedIn, etc.) use the production URL automatically.
+If you host the site somewhere else, set the environment variable `NEXT_PUBLIC_SITE_URL` to its address
+(for example `https://your-domain.com`). Locally, `next build` prints a `metadataBase` warning; it is harmless.
 
 ---
 
@@ -121,7 +138,8 @@ Without it, `next build` prints a `metadataBase` warning. It is harmless for loc
 - **Accessibility:** skip link, visible focus ring, keyboard-friendly mobile menu and certificate viewer,
   44 px touch targets, text contrast at WCAG AA or better, and reduced-motion support.
   Content is readable even with JavaScript turned off.
-- **Performance:** fonts are self-hosted by `next/font` at build time; images are pre-compressed WebP.
+- **Performance:** both fonts ship with the site in `src/app/fonts` (loaded with `next/font/local`), so a
+  build never has to download them from Google; images are pre-compressed WebP.
 - **Honest content:** only information from the CV, the project repositories, and their documentation.
   Team projects say they are team projects and list Kurt's own part. Links appear only where a public
   repository or live site exists.

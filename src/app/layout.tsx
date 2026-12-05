@@ -1,20 +1,25 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Both fonts ship with the site (latin subset, variable weight; SIL Open Font License, see src/app/fonts).
+// Bundling them means builds never depend on downloading fonts from Google.
+const sans = localFont({
+  src: "./fonts/ibm-plex-sans-latin.woff2",
+  weight: "100 700",
+  style: "normal",
   display: "swap",
   variable: "--font-sans",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 800",
+  style: "normal",
   display: "swap",
   variable: "--font-mono",
+  adjustFontFallback: false,
 });
 
 const title = "Kurt Russel Zarate — Data Analyst · QA · Junior Developer";
@@ -22,7 +27,8 @@ const description =
   "Portfolio of Kurt Russel B. Zarate, a 4th-year BSIT student at The National Teachers College, Manila. Data analysis, quality assurance, and software development, shown through a capstone, freelance client work, and personal projects.";
 
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to the deployed address so share previews use absolute URLs.
+  // On Vercel, Next.js fills in the production URL for share previews by itself. Elsewhere, set
+  // NEXT_PUBLIC_SITE_URL to the site's address so share previews use absolute URLs.
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title,
   description,
