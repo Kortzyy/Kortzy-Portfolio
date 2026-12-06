@@ -2,6 +2,15 @@
 import { certificates, recentCourseworkIds, skillGroups } from "@/data/portfolio";
 import { Section } from "@/components/ui/Section";
 
+/**
+ * A spec sheet: one row per skill group, with the group's name on the left and its skills in a small grid
+ * on the right. Rows take only the height their skills need, so no group leaves an empty box.
+ */
+const rowClass =
+  "grid gap-5 p-6 sm:p-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]";
+const itemsClass = "grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3";
+const itemClass = "border-l-2 border-line-strong pl-3";
+
 export default function Skills() {
   const coursework = recentCourseworkIds
     .map((id) => certificates.find((cert) => cert.id === id))
@@ -13,22 +22,22 @@ export default function Skills() {
       index="04"
       label="Skills"
       title="Technical skills"
-      intro="Only what my CV and project work support, grouped by type. Where I can point to the project a skill was used in, it’s noted next to it."
+      intro="Only what my CV and project work support, grouped by type. Where I used a skill in a project, the project is named under it."
+      stacked
     >
-      <div className="grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
+      <div className="divide-y divide-line rounded-md border border-line bg-surface">
         {skillGroups.map((group) => (
-          <div key={group.title} className="bg-surface p-6" data-reveal>
-            <h3 className="text-base font-semibold text-ink">{group.title}</h3>
-            <p className="mt-1 text-sm text-ink-3">{group.description}</p>
-            <ul className="mt-4 divide-y divide-line border-t border-line">
+          <div key={group.title} className={rowClass} data-reveal>
+            <div>
+              <h3 className="text-base font-semibold text-ink">{group.title}</h3>
+              <p className="mt-1 text-sm text-ink-3">{group.description}</p>
+            </div>
+            <ul className={itemsClass}>
               {group.items.map((item) => (
-                <li key={item.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
-                  <span className="text-[15px] text-ink">{item.name}</span>
+                <li key={item.name} className={itemClass}>
+                  <span className="block text-[15px] leading-snug text-ink">{item.name}</span>
                   {item.usedIn ? (
-                    <span className="font-mono text-[11px] text-ink-3">
-                      <span className="sr-only">Used in </span>
-                      {item.usedIn}
-                    </span>
+                    <span className="mt-1 block font-mono text-xs text-ink-3">Used in {item.usedIn}</span>
                   ) : null}
                 </li>
               ))}
@@ -36,20 +45,22 @@ export default function Skills() {
           </div>
         ))}
         {coursework.length > 0 ? (
-          <div className="bg-paper-2 p-6" data-reveal>
-            <h3 className="text-base font-semibold text-ink">Recent coursework</h3>
-            <p className="mt-1 text-sm text-ink-3">
-              Online courses I completed recently, listed under{" "}
-              <a href="#certificates" className="link">
-                Certificates
-              </a>
-              .
-            </p>
-            <ul className="mt-4 divide-y divide-line border-t border-line">
+          <div className={`${rowClass} rounded-b-md bg-paper-2`} data-reveal>
+            <div>
+              <h3 className="text-base font-semibold text-ink">Recent coursework</h3>
+              <p className="mt-1 text-sm text-ink-3">
+                Online courses I completed recently, listed under{" "}
+                <a href="#certificates" className="link">
+                  Certificates
+                </a>
+                .
+              </p>
+            </div>
+            <ul className={itemsClass}>
               {coursework.map((course) => (
-                <li key={course.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5">
-                  <span className="text-[15px] text-ink">{course.title}</span>
-                  <span className="font-mono text-[11px] text-ink-3">
+                <li key={course.id} className={itemClass}>
+                  <span className="block text-[15px] leading-snug text-ink">{course.title}</span>
+                  <span className="mt-1 block font-mono text-xs text-ink-3">
                     {course.issuer} · {course.date.split(", ")[1] ?? course.date}
                   </span>
                 </li>

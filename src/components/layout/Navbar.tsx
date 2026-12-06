@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { navLinks, profile } from "@/data/portfolio";
 import { Icon } from "@/components/ui/Icon";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -110,10 +111,11 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle className="lg:h-10 lg:w-10" />
           <a
             href={profile.cvPath}
             download={profile.cvFileName}
-            className="btn-secondary hidden min-h-[40px] whitespace-nowrap px-4 sm:inline-flex"
+            className="btn-secondary hidden min-h-[44px] whitespace-nowrap px-4 sm:inline-flex lg:min-h-[40px]"
           >
             <Icon name="download" size={16} />
             Download CV

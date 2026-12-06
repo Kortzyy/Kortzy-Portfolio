@@ -18,7 +18,7 @@ export function ProjectCover({ project, priority, className }: { project: Projec
           alt={project.image.alt}
           fill
           priority={priority}
-          sizes="(min-width: 1024px) 560px, (min-width: 640px) 90vw, 100vw"
+          sizes="(min-width: 1024px) 320px, (min-width: 768px) 256px, 100vw"
           className="object-cover object-top"
         />
       </div>
@@ -31,7 +31,7 @@ export function ProjectCover({ project, priority, className }: { project: Projec
       aria-hidden="true"
       className={cn(
         "relative grid aspect-[2/1] place-items-center overflow-hidden bg-paper-2 md:aspect-[16/10]",
-        "bg-[linear-gradient(to_right,#E4E4E7_1px,transparent_1px),linear-gradient(to_bottom,#E4E4E7_1px,transparent_1px)] bg-[size:32px_32px]",
+        "bg-[linear-gradient(to_right,rgb(var(--line))_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--line))_1px,transparent_1px)] bg-[size:32px_32px]",
         className,
       )}
     >
