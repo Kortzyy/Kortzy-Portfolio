@@ -4,6 +4,57 @@
 @tailwind utilities;
 
 @layer base {
+  /* Theme colors as RGB channels; tailwind.config.ts turns each into a color class (bg-paper, text-ink, …).
+     Light theme first, dark theme in `.dark`. Contrast for every text pair is 4.5:1 or better in both. */
+  :root {
+    color-scheme: light;
+    --paper: 250 250 249;
+    --paper-2: 244 244 242;
+    --surface: 255 255 255;
+    --ink: 10 10 10;
+    --ink-2: 63 63 70;
+    --ink-3: 82 82 91;
+    --ink-4: 113 113 122;
+    --line: 228 228 231;
+    --line-strong: 212 212 216;
+    --accent: 29 78 216;
+    --accent-hover: 30 64 175;
+    --accent-soft: 239 246 255;
+    --accent-solid: 29 78 216;
+    --accent-solid-hover: 30 64 175;
+    --ok: 21 128 61;
+    --ok-soft: 240 253 244;
+    --warn: 180 83 9;
+    --warn-soft: 255 251 235;
+    --night: 10 10 10;
+    --selection: 219 234 254;
+  }
+
+  /* Dark theme: lighter, calmer tones rather than inverted colors. */
+  .dark {
+    color-scheme: dark;
+    --paper: 12 12 14;
+    --paper-2: 24 24 27;
+    --surface: 20 20 23;
+    --ink: 244 244 245;
+    --ink-2: 212 212 216;
+    --ink-3: 161 161 170;
+    --ink-4: 139 139 148;
+    --line: 39 39 42;
+    --line-strong: 63 63 70;
+    --accent: 96 165 250;
+    --accent-hover: 147 197 253;
+    --accent-soft: 21 35 61;
+    --accent-solid: 37 99 235;
+    --accent-solid-hover: 29 78 216;
+    --ok: 74 222 128;
+    --ok-soft: 14 42 24;
+    --warn: 251 191 36;
+    --warn-soft: 43 33 8;
+    --night: 17 17 20;
+    --selection: 30 58 138;
+  }
+
   html {
     scroll-behavior: smooth;
     /* Keeps section headings clear of the sticky header when jumping to an anchor. */
@@ -18,13 +69,13 @@
   }
 
   ::selection {
-    background: #dbeafe;
-    color: #0a0a0a;
+    background: rgb(var(--selection));
+    color: rgb(var(--ink));
   }
 
   /* One visible, consistent focus ring for keyboard users. */
   :focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -63,7 +114,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-accent text-white hover:bg-accent-hover;
+    @apply btn bg-accent-solid text-white hover:bg-accent-solid-hover;
   }
 
   .btn-secondary {

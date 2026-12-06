@@ -53,17 +53,19 @@ src/
 │                                 # projects, skills, certificates. Edit this file.
 ├── types/index.ts                # TypeScript types for the data
 ├── app/
-│   ├── layout.tsx                # fonts, page title, description, social preview tags
+│   ├── layout.tsx                # fonts, page title, description, social preview tags,
+│   │                             # and the tiny script that applies the saved theme
 │   ├── fonts/                    # IBM Plex Sans + JetBrains Mono (woff2) and their licenses
 │   ├── page.tsx                  # puts the sections in order
-│   ├── globals.css               # base styles, buttons, focus ring, reveal animation
+│   ├── globals.css               # light and dark color values, buttons, focus ring, reveal animation
 │   ├── icon.svg                  # browser tab icon (KZ monogram)
 │   └── opengraph-image.tsx       # link-preview image, generated at build time
 └── components/
     ├── layout/Navbar.tsx         # sticky header, scroll spy, mobile menu
     ├── sections/                 # Hero, About, Experience, Projects, ProjectCover,
     │                             # Skills, Certificates, Contact (+ Footer)
-    └── ui/                       # Icon set, Section wrapper and tags, RevealObserver
+    └── ui/                       # Icon set, Section wrapper and tags, RevealObserver,
+                                  # ThemeToggle (the sun/moon switch in the header)
 ```
 
 ---
@@ -133,10 +135,15 @@ If you host the site somewhere else, set the environment variable `NEXT_PUBLIC_S
 
 ## Design notes
 
-- **Style:** a light "technical dossier" look: IBM Plex Sans for text, JetBrains Mono for labels, one blue
-  accent (`#1D4ED8`), thin rules, and 4–6 px corners. Colors are tokens in `tailwind.config.ts`.
+- **Style:** a "technical dossier" look: IBM Plex Sans for text, JetBrains Mono for labels, one blue
+  accent (`#1D4ED8` in light, `#60A5FA` in dark), thin rules, and 4–6 px corners.
+- **Light and dark themes:** the site follows the visitor's device setting. The sun/moon switch in the header
+  overrides it, and the choice is remembered in that browser. Each color is defined twice in
+  `src/app/globals.css` (`:root` for light, `.dark` for dark) and given its Tailwind name in
+  `tailwind.config.ts`, so components use names like `bg-paper` or `text-ink` that switch automatically.
+  To change a color, edit both values in `globals.css`. The Contact band and footer stay dark in both themes.
 - **Accessibility:** skip link, visible focus ring, keyboard-friendly mobile menu and certificate viewer,
-  44 px touch targets, text contrast at WCAG AA or better, and reduced-motion support.
+  44 px touch targets, text contrast at WCAG AA or better in both themes, and reduced-motion support.
   Content is readable even with JavaScript turned off.
 - **Performance:** both fonts ship with the site in `src/app/fonts` (loaded with `next/font/local`), so a
   build never has to download them from Google; images are pre-compressed WebP.

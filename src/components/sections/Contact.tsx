@@ -24,7 +24,7 @@ function CopyEmailButton() {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+      className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-night-fg transition-colors hover:border-night-fg"
     >
       <Icon name={copied ? "check" : "copy"} size={16} />
       {copied ? "Copied" : "Copy email"}
@@ -64,10 +64,10 @@ export function Contact() {
   };
 
   const fieldClass =
-    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-[15px] text-paper placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
+    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-[15px] text-night-fg placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="on-dark bg-ink py-20 text-paper sm:py-24">
+    <section id="contact" aria-labelledby="contact-heading" className="on-dark border-t border-white/10 bg-night py-20 text-night-fg sm:py-24">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6" data-reveal>
           <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/70">
@@ -85,7 +85,7 @@ export function Contact() {
 
           <a
             href={`mailto:${profile.email}`}
-            className="mt-8 inline-flex items-center gap-3 break-all text-xl font-semibold text-paper underline decoration-white/30 underline-offset-8 transition-colors hover:decoration-accent-onDark sm:text-2xl"
+            className="mt-8 inline-flex items-center gap-3 break-all text-xl font-semibold text-night-fg underline decoration-white/30 underline-offset-8 transition-colors hover:decoration-accent-onDark sm:text-2xl"
           >
             {profile.email}
             <Icon name="arrow-up-right" size={22} className="shrink-0" />
@@ -97,7 +97,7 @@ export function Contact() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-night-fg transition-colors hover:border-night-fg"
             >
               <Icon name="github" size={16} />
               github.com/Kortzyy
@@ -108,7 +108,7 @@ export function Contact() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-paper transition-colors hover:border-paper"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 px-4 text-sm font-medium text-night-fg transition-colors hover:border-night-fg"
               >
                 <Icon name="linkedin" size={16} />
                 LinkedIn
@@ -120,11 +120,11 @@ export function Contact() {
           <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 text-sm">
             <div>
               <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Location</dt>
-              <dd className="mt-1 text-paper">{profile.location}</dd>
+              <dd className="mt-1 text-night-fg">{profile.location}</dd>
             </div>
             <div>
               <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Available for</dt>
-              <dd className="mt-1 text-paper">{profile.openTo}</dd>
+              <dd className="mt-1 text-night-fg">{profile.openTo}</dd>
             </div>
           </dl>
         </div>
@@ -197,7 +197,7 @@ export function Contact() {
               </div>
             </div>
 
-            <button type="submit" className="btn mt-6 w-full bg-paper text-ink hover:bg-white sm:w-auto">
+            <button type="submit" className="btn mt-6 w-full bg-night-fg text-night hover:bg-white sm:w-auto">
               <Icon name="mail" size={16} />
               Open in email app
             </button>
@@ -211,12 +211,12 @@ export function Contact() {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="on-dark border-t border-white/10 bg-ink text-paper">
+    <footer className="on-dark border-t border-white/10 bg-night text-night-fg">
       <div className="container-page flex flex-col gap-6 py-10 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded bg-paper font-mono text-[13px] font-medium tracking-wider text-ink"
+            className="grid h-9 w-9 place-items-center rounded bg-night-fg font-mono text-[13px] font-medium tracking-wider text-night"
           >
             {profile.initials}
           </span>
@@ -232,7 +232,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5 text-sm text-white/75 xl:gap-y-2">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="inline-flex min-h-[44px] items-center hover:text-paper xl:min-h-0">
+                <a href={link.href} className="inline-flex min-h-[44px] items-center hover:text-night-fg xl:min-h-0">
                   {link.label}
                 </a>
               </li>
@@ -243,7 +243,7 @@ export function Footer() {
         <div className="flex items-center gap-2">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-night-fg hover:border-night-fg"
           >
             <Icon name="mail" size={18} />
             <span className="sr-only">Email {profile.email}</span>
@@ -252,7 +252,7 @@ export function Footer() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-night-fg hover:border-night-fg"
           >
             <Icon name="github" size={18} />
             <span className="sr-only">GitHub profile (opens in a new tab)</span>
@@ -262,7 +262,7 @@ export function Footer() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-paper hover:border-paper"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/20 text-night-fg hover:border-night-fg"
             >
               <Icon name="linkedin" size={18} />
               <span className="sr-only">LinkedIn profile (opens in a new tab)</span>
@@ -270,7 +270,7 @@ export function Footer() {
           ) : null}
           <a
             href="#top"
-            className="ml-2 inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-sm text-white/75 hover:text-paper"
+            className="ml-2 inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-sm text-white/75 hover:text-night-fg"
           >
             Back to top
             <Icon name="arrow-up-right" size={14} className="-rotate-45" />
