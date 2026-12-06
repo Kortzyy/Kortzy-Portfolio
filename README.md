@@ -45,7 +45,7 @@ so each update needs a new drop.
 public/
 ├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
 ├── images/kurt-zarate.webp       # portrait in the hero
-├── images/projects/              # project screenshots (calculator-web.webp so far)
+├── images/projects/              # project screenshots (calculator, COVID-19 case study)
 └── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
 src/

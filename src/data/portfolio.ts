@@ -57,7 +57,7 @@ export const careerInterests: CareerInterest[] = [
   {
     role: "Data Analyst",
     evidence:
-      "Data cleaning, exploratory analysis, and KPI dashboards in Excel, Google Sheets, and Power BI.",
+      "Data cleaning, exploratory and statistical analysis in Python, and KPI dashboards in Excel, Google Sheets, and Power BI.",
   },
   {
     role: "Quality Assurance",
@@ -173,6 +173,52 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "covid19-case-study",
+    name: "COVID-19 Cases, Deaths & Vaccination Analysis",
+    subtitle: "Global case study: 234 countries and territories, 2020–2023",
+    context: "Learning project · Solo",
+    period: "December 2026",
+    role: "Data Analyst",
+    summary:
+      "A data analysis case study of COVID-19 in 234 countries and territories from January 2020 to December 2023, using the Our World in Data dataset cross-checked against Johns Hopkins CSSE. It answers six research questions in a Jupyter notebook, a written report, and a website with interactive charts.",
+    problem:
+      "Countries counted cases and deaths in different ways, vaccinated at different speeds, and imposed restrictions of different strictness, so comparing their raw numbers can point in the wrong direction.",
+    features: [
+      "Six research questions, set before any analysis: regional waves, vaccination, lockdown stringency, age and wealth, testing, and hospital burden.",
+      "Validated data: the cleaned countries add up to Our World in Data’s world totals within 0.06%, and world deaths match Johns Hopkins within 0.3%.",
+      "Key finding: median age alone explains 58% of the gap in reported deaths per million between countries.",
+      "Forecasts of global weekly deaths from three methods, scored on 4,296 past forecasts and one out-of-sample test on early 2024.",
+      "A website with an interactive deaths-per-million map, an animated vaccination map, and a country explorer.",
+    ],
+    contributions: [
+      "Framed the six questions, then cleaned and checked four years of data, including spreading reporting backlogs back over the weeks they belonged to without changing any totals.",
+      "Chose a statistical method for each question: rank-based tests, regression with age and income controls, and fixed-effects panel models, with 95% confidence intervals.",
+      "Built the trend models and forecasts, and tested them with a rolling-origin backtest.",
+      "Wrote the case study report and published the findings as a website on Vercel.",
+    ],
+    stack: ["Python", "pandas", "NumPy", "SciPy", "statsmodels", "Matplotlib", "seaborn", "Plotly", "Jupyter"],
+    links: [
+      { label: "Live site", href: "https://covid19-cases-deaths-vaccination-an.vercel.app", kind: "live" },
+      {
+        label: "Case study report",
+        href: "https://covid19-cases-deaths-vaccination-an.vercel.app/report/covid19_case_study_report.html",
+        kind: "site",
+      },
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Kortzyy/covid19-cases-deaths-vaccination-analysis",
+        kind: "repo",
+      },
+    ],
+    image: {
+      src: "/images/projects/covid19-case-study.webp",
+      alt: "Home page of the COVID-19 case study website: the title “COVID-19 around the world: what shaped the toll?” over a dotted world map, above totals of 774 million cases and 7.0 million deaths",
+      width: 1600,
+      height: 1000,
+    },
+    icon: "chart",
+  },
+  {
     id: "nj-water-sales",
     name: "NJ Water Real-Time Sales Intelligence Platform",
     subtitle: "Sales dashboards and KPI reporting",
@@ -261,11 +307,11 @@ export const skillGroups: SkillGroup[] = [
     description: "From raw records to findings someone can act on.",
     items: [
       { name: "Data organization" },
-      { name: "Data cleaning", usedIn: "RepLiT" },
-      { name: "Data visualization", usedIn: "RepLiT" },
+      { name: "Data cleaning", usedIn: "RepLiT, COVID-19 analysis" },
+      { name: "Data visualization", usedIn: "RepLiT, COVID-19 analysis" },
       { name: "Data interpretation" },
-      { name: "Exploratory data analysis (EDA)" },
-      { name: "Statistical analysis" },
+      { name: "Exploratory data analysis (EDA)", usedIn: "COVID-19 analysis" },
+      { name: "Statistical analysis", usedIn: "COVID-19 analysis" },
     ],
   },
   {
@@ -275,6 +321,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "Microsoft Excel", usedIn: "NJ Water sales dashboards" },
       { name: "Google Sheets", usedIn: "RepLiT, NJ Water sales dashboards" },
       { name: "Power BI", usedIn: "RepLiT" },
+      { name: "pandas, NumPy, SciPy, statsmodels", usedIn: "COVID-19 analysis" },
+      { name: "Matplotlib, seaborn, Plotly", usedIn: "COVID-19 analysis" },
+      { name: "Jupyter Notebook", usedIn: "COVID-19 analysis" },
     ],
   },
   {
@@ -295,7 +344,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "JavaScript", usedIn: "NJ Water POS, Calculator" },
       { name: "Dart", usedIn: "NJ Water POS, Calculator" },
-      { name: "Python" },
+      { name: "Python", usedIn: "COVID-19 analysis" },
     ],
   },
   {
