@@ -45,7 +45,7 @@ so each update needs a new drop.
 public/
 ├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
 ├── images/kurt-zarate.webp       # portrait in the hero
-├── images/projects/              # project screenshots (calculator, COVID-19 case study)
+├── images/projects/              # project pictures (RepLiT, COVID-19 case study, calculator, RENEBOT)
 └── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
 src/
@@ -82,7 +82,7 @@ Projects without an `image` show a neutral placeholder (grid and icon). To use a
 
 ```ts
 image: {
-  src: "/images/projects/replit-dashboard.webp",
+  src: "/images/projects/nj-water-pos.webp",
   alt: "Short description of what the screenshot shows",
   width: 1600,
   height: 1000,
@@ -90,7 +90,7 @@ image: {
 ```
 
 The cover switches automatically. Keep the `alt` text short and specific, for example
-"RepLiT incident report form on Android".
+"NJ Water point-of-sale screen on the counter PC". To swap an existing picture, replace the file and update its `alt`.
 
 ### Add your LinkedIn
 

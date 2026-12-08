@@ -140,6 +140,12 @@ export const projects: Project[] = [
     links: [
       { label: "GitHub repository", href: "https://github.com/M2STZ-Crew/reportwhatslit", kind: "repo" },
     ],
+    image: {
+      src: "/images/projects/replit-live-map.webp",
+      alt: "RepLiT admin console for BFP Pasay, showing the live map of Pasay City with an active incident, hydrants, evacuation sites, bodies of water, and high fire-risk zones in red",
+      width: 1600,
+      height: 1000,
+    },
     icon: "map",
     featured: true,
   },
@@ -297,6 +303,12 @@ export const projects: Project[] = [
     ],
     stack: ["Arduino Uno", "DC motors", "Motor drivers", "Sensor modules"],
     links: [{ label: "Project site", href: "https://train-grit-65725408.figma.site/", kind: "site" }],
+    image: {
+      src: "/images/projects/renebot.webp",
+      alt: "The RENEBOT robot car on a race track: a grey car body on four rubber wheels, with a blue panel on top",
+      width: 589,
+      height: 368,
+    },
     icon: "chip",
   },
 ];

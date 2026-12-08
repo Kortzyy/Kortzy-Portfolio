@@ -104,7 +104,7 @@ function detailsTitle(project: Project, isTeamProject: boolean) {
  * One layout for every project. Phones: title, cover, facts, then the write-up.
  * Tablets and up: cover and facts in a side panel on the left, title and write-up on the right.
  */
-function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
+function ProjectCard({ project }: { project: Project }) {
   const isTeamProject = project.context.toLowerCase().includes("team");
   return (
     <article
@@ -121,7 +121,8 @@ function ProjectCard({ project, priority }: { project: Project; priority?: boole
       </header>
 
       <div className="mt-6 border-y border-line bg-paper md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:border-y-0 md:border-r">
-        <ProjectCover project={project} priority={priority} className="border-b border-line" />
+        {/* Covers load lazily: Projects is far below the fold, so the hero photo loads first. */}
+        <ProjectCover project={project} className="border-b border-line" />
         <FactSheet project={project} />
       </div>
 
@@ -178,8 +179,8 @@ export default function Projects() {
       stacked
     >
       <div className="space-y-8">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} priority={i === 0} />
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </Section>
