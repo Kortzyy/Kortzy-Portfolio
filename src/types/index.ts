@@ -102,15 +102,59 @@ export interface Project {
   featured?: boolean;
 }
 
-export interface SkillItem {
-  name: string;
-  /** Where this skill was used, when it can be verified. */
-  usedIn?: string;
-}
+/** Technology logos drawn by src/components/ui/BrandLogo.tsx. */
+export type BrandLogoName =
+  | "javascript"
+  | "dart"
+  | "python"
+  | "react"
+  | "electron"
+  | "flutter"
+  | "vite"
+  | "supabase"
+  | "postgresql"
+  | "googlesheets"
+  | "jupyter"
+  | "k6"
+  | "firebase"
+  | "lighthouse"
+  | "androidstudio"
+  | "claude";
+
+/** Line icons drawn by src/components/ui/SkillIcon.tsx. */
+export type SkillIconName =
+  | "chart"
+  | "dashboard"
+  | "shield-check"
+  | "code"
+  | "devices"
+  | "database"
+  | "server"
+  | "terminal"
+  | "book-open"
+  | "layers"
+  | "filter"
+  | "pie-chart"
+  | "lightbulb"
+  | "search"
+  | "bell-curve"
+  | "table"
+  | "package"
+  | "line-chart"
+  | "clipboard-check"
+  | "users"
+  | "flowchart"
+  | "file-code"
+  | "message";
+
+/** A skill shows the tool's logo when it has one, otherwise a line icon. */
+export type SkillItem = { name: string } & ({ logo: BrandLogoName } | { icon: SkillIconName });
 
 export interface SkillGroup {
   title: string;
   description: string;
+  /** Icon in the group's header. */
+  icon: SkillIconName;
   items: SkillItem[];
 }
 

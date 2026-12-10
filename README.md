@@ -46,6 +46,7 @@ public/
 ├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
 ├── images/kurt-zarate.webp       # portrait in the hero
 ├── images/projects/              # project pictures (RepLiT, COVID-19 case study, calculator, RENEBOT)
+├── images/skills/logos.svg       # technology logos shown in Skills (one <symbol> per logo)
 └── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
 src/
@@ -64,7 +65,8 @@ src/
     ├── layout/Navbar.tsx         # sticky header, scroll spy, mobile menu
     ├── sections/                 # Hero, About, Experience, Projects, ProjectCover,
     │                             # Skills, Certificates, Contact (+ Footer)
-    └── ui/                       # Icon set, Section wrapper and tags, RevealObserver,
+    └── ui/                       # Icon set, SkillIcon + BrandLogo (icons and logos in Skills),
+                                  # Section wrapper and tags, RevealObserver,
                                   # ThemeToggle (the sun/moon switch in the header)
 ```
 
@@ -124,6 +126,23 @@ Note: the CV PDF itself contains your phone number. The website shows only your 
   imageSize: { width: 1600, height: 1236 },
 },
 ```
+
+### Add or change a skill
+
+Skills live in `skillGroups` in `src/data/portfolio.ts`. Each skill shows either the tool's logo or a line icon:
+
+```ts
+{ name: "Python", logo: "python" },        // a logo from public/images/skills/logos.svg
+{ name: "Data cleaning", icon: "filter" },  // a line icon from src/components/ui/SkillIcon.tsx
+```
+
+The names you can use are listed in `BrandLogoName` and `SkillIconName` in `src/types/index.ts`. For a tool
+that has no logo there yet, use an `icon` (for example `"code"` or `"database"`).
+The logos come from [Simple Icons](https://simpleicons.org); each one is a trademark of its owner, shown
+only to name the tool.
+To add a logo, copy the `path` from the tool's SVG on simpleicons.org into a new
+`<symbol id="name" viewBox="0 0 24 24">` in `public/images/skills/logos.svg`, and add the same name to
+`BrandLogoName`.
 
 ### Set the live site URL (for link previews)
 

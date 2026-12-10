@@ -117,14 +117,22 @@ const paths: Record<IconName, JSX.Element> = {
   moon: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />,
 };
 
-interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
-  name: IconName;
+interface IconSvgProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   size?: number;
   /** Provide a title only when the icon is the sole content of a control. */
   title?: string;
 }
 
-export function Icon({ name, size = 18, title, className, ...rest }: IconProps) {
+interface IconProps extends IconSvgProps {
+  name: IconName;
+}
+
+export function Icon({ name, ...rest }: IconProps) {
+  return <IconSvg {...rest}>{paths[name]}</IconSvg>;
+}
+
+/** The shared frame (24×24 grid, 1.75 stroke). Other icon sets, like SkillIcon.tsx, draw inside it too. */
+export function IconSvg({ size = 18, title, className, children, ...rest }: IconSvgProps) {
   return (
     <svg
       width={size}
@@ -142,7 +150,7 @@ export function Icon({ name, size = 18, title, className, ...rest }: IconProps) 
       {...rest}
     >
       {title ? <title>{title}</title> : null}
-      {paths[name]}
+      {children}
     </svg>
   );
 }
