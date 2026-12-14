@@ -176,7 +176,6 @@ export const projects: Project[] = [
     links: [],
     linkNote: "Source code is private at the client’s request.",
     icon: "receipt",
-    featured: true,
   },
   {
     id: "covid19-case-study",

@@ -99,6 +99,10 @@ export interface Project {
   /** Real screenshot. When missing, a neutral placeholder cover is drawn. */
   image?: ProjectImage;
   icon: ProjectIcon;
+  /**
+   * Shows the project as a wide card above the three-column grid. Rows of the grid look
+   * best full, so pick the featured ones to leave a multiple of three below.
+   */
   featured?: boolean;
 }
 

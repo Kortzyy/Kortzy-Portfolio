@@ -1,10 +1,26 @@
 // src/components/sections/Projects.tsx
+import { Fragment } from "react";
+import type { CSSProperties, DialogHTMLAttributes, ReactNode } from "react";
 import { projects } from "@/data/portfolio";
 import type { Project, ProjectLink, ProjectStatus } from "@/types";
-import { Section, TagList } from "@/components/ui/Section";
+import { Section, Tag, TagList } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectCover } from "@/components/sections/ProjectCover";
+import { ProjectDetailsButton } from "@/components/sections/ProjectDetailsButton";
 import { cn } from "@/lib/utils";
+
+/** Technologies shown on a grid card. The write-up lists them all. */
+const CARD_TAG_LIMIT = 5;
+
+/** Featured projects get a wide card above the grid; the rest fill the grid, three to a row. */
+const featuredProjects = projects.filter((project) => project.featured);
+const gridProjects = projects.filter((project) => !project.featured);
+
+/** Lets a click outside the dialog close it, in browsers that support it (the button's script covers the rest). */
+const lightDismiss = { closedby: "any" } as unknown as DialogHTMLAttributes<HTMLDialogElement>;
+
+/** Slow, small zoom on the card picture while the card is hovered. */
+const coverZoom = "transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]";
 
 const statusStyle: Record<ProjectStatus, string> = {
   Completed: "border-ok/30 bg-ok-soft text-ok",
@@ -21,38 +37,105 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
   );
 }
 
-function ProjectLinks({ links, note }: { links: ProjectLink[]; note?: string }) {
-  if (links.length === 0) {
-    return note ? (
-      <p className="flex items-start gap-2 font-normal text-ink-3">
-        <Icon name="lock" size={15} className="mt-0.5 shrink-0" />
-        {note}
-      </p>
-    ) : null;
-  }
+const detailsId = (project: Project) => `project-${project.id}-details`;
+
+function isTeamProject(project: Project) {
+  return project.context.toLowerCase().includes("team");
+}
+
+/**
+ * The project type, e.g. "Client project · Solo · Freelance". Each part stays whole and keeps its
+ * dot, so a narrow card wraps after a dot instead of starting a line with one.
+ */
+function ContextLabel({ context, className }: { context: string; className?: string }) {
+  const parts = context.split(" · ");
   return (
-    <ul className="-my-2">
-      {links.map((link) => (
-        <li key={link.href}>
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent hover:text-accent-hover"
-          >
-            {link.kind === "repo" ? <Icon name="github" size={16} /> : null}
-            {link.label}
-            <Icon name="arrow-up-right" size={15} />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </li>
+    <p className={cn("label", className)}>
+      {parts.map((part, index) => (
+        <Fragment key={part}>
+          <span className="whitespace-nowrap">
+            {part}
+            {index < parts.length - 1 ? " ·" : ""}
+          </span>
+          {index < parts.length - 1 ? " " : ""}
+        </Fragment>
       ))}
-    </ul>
+    </p>
   );
 }
 
-function hasLinks(project: Project) {
-  return project.links.length > 0 || Boolean(project.linkNote);
+/** A card shows two links at most: the site (live, else any other) and the first repository. */
+function cardLinks(project: Project): ProjectLink[] {
+  const site = project.links.find((link) => link.kind === "live") ?? project.links.find((link) => link.kind === "site");
+  const repo = project.links.find((link) => link.kind === "repo");
+  return [site, repo].filter((link): link is ProjectLink => Boolean(link));
+}
+
+/** An external link. `short` shows a repository as "GitHub". On cards it sits above the card-wide button. */
+function ExternalLink({ link, short }: { link: ProjectLink; short?: boolean }) {
+  const shortRepo = short && link.kind === "repo";
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative z-10 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover"
+    >
+      {link.kind === "repo" ? <Icon name="github" size={16} /> : null}
+      {shortRepo ? (
+        <span>
+          GitHub<span className="sr-only"> repository</span>
+        </span>
+      ) : (
+        link.label
+      )}
+      <Icon name="arrow-up-right" size={15} />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** When, my role and status. The write-up adds every link, or the note on why there is none. */
+function Facts({ project, withLinks, className }: { project: Project; withLinks?: boolean; className?: string }) {
+  const facts: { term: string; detail: ReactNode }[] = [];
+  facts.push({ term: "When", detail: project.period });
+  facts.push({ term: "My role", detail: project.role });
+  if (project.status) facts.push({ term: "Status", detail: <StatusBadge status={project.status} /> });
+  if (withLinks && project.links.length > 0) {
+    facts.push({
+      term: "Links",
+      detail: (
+        <ul className="-my-2.5">
+          {project.links.map((link) => (
+            <li key={link.href}>
+              <ExternalLink link={link} />
+            </li>
+          ))}
+        </ul>
+      ),
+    });
+  } else if (withLinks && project.linkNote) {
+    facts.push({
+      term: "Links",
+      detail: (
+        <span className="flex items-start gap-2 font-normal text-ink-3">
+          <Icon name="lock" size={15} className="mt-0.5 shrink-0" />
+          {project.linkNote}
+        </span>
+      ),
+    });
+  }
+
+  return (
+    <dl className={cn("grid grid-cols-[4.75rem_minmax(0,1fr)] gap-x-3 gap-y-2.5", className)}>
+      {facts.map((fact) => (
+        <Fragment key={fact.term}>
+          <dt className="label pt-0.5">{fact.term}</dt>
+          <dd className="text-sm font-medium text-ink">{fact.detail}</dd>
+        </Fragment>
+      ))}
+    </dl>
+  );
 }
 
 function BulletList({ items }: { items: string[] }) {
@@ -68,98 +151,216 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-/** Type, date, role, status and links, as a short fact sheet beside the cover. */
-function FactSheet({ project }: { project: Project }) {
-  const facts: { term: string; detail: React.ReactNode }[] = [
-    { term: "Type", detail: project.context },
-    { term: "When", detail: project.period },
-    { term: "My role", detail: project.role },
-  ];
-  if (project.status) facts.push({ term: "Status", detail: <StatusBadge status={project.status} /> });
-  if (hasLinks(project)) {
-    facts.push({ term: "Links", detail: <ProjectLinks links={project.links} note={project.linkNote} /> });
-  }
-
+/** The first few technologies, then how many more the write-up lists. */
+function CardTags({ items, className }: { items: string[]; className?: string }) {
+  const shown = items.slice(0, CARD_TAG_LIMIT);
+  const more = items.length - shown.length;
   return (
-    <dl className="divide-y divide-line">
-      {facts.map((fact) => (
-        <div
-          key={fact.term}
-          className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 px-6 py-3 sm:px-8 md:grid-cols-1 md:gap-1 md:px-5 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:gap-3"
-        >
-          <dt className="label pt-0.5">{fact.term}</dt>
-          <dd className="text-sm font-medium text-ink">{fact.detail}</dd>
-        </div>
+    <ul aria-label="Technologies and tools" className={cn("flex flex-wrap gap-1.5", className)}>
+      {shown.map((item) => (
+        <li key={item}>
+          <Tag>{item}</Tag>
+        </li>
       ))}
-    </dl>
+      {more > 0 ? (
+        <li>
+          <Tag className="border-dashed text-ink-3">+{more} more</Tag>
+        </li>
+      ) : null}
+    </ul>
   );
 }
 
-function detailsTitle(project: Project, isTeamProject: boolean) {
-  const what = isTeamProject ? "what the system does" : "key features";
-  return project.problem ? `Problem and ${what}` : what.charAt(0).toUpperCase() + what.slice(1);
+/**
+ * Links and the "View details" button, at the bottom of every card. The links row has the same
+ * height on every card, so the dividers and buttons of cards side by side line up.
+ */
+function CardActions({ project, className }: { project: Project; className?: string }) {
+  const links = cardLinks(project);
+  return (
+    <div className={cn("border-t border-line pt-1", className)}>
+      {links.length > 0 ? (
+        <ul aria-label={`Links for ${project.name}`} className="flex min-h-[44px] flex-wrap items-center gap-x-5">
+          {links.map((link) => (
+            <li key={link.href}>
+              <ExternalLink link={link} short />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="flex min-h-[44px] items-center gap-2 text-sm text-ink-3">
+          <Icon name="lock" size={15} className="shrink-0" />
+          No public links
+        </p>
+      )}
+      <ProjectDetailsButton dialogId={detailsId(project)} projectName={project.name} className="mt-2 w-full" />
+    </div>
+  );
+}
+
+function DialogBlock({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h4 className="label">{title}</h4>
+      <div className="mt-3">{children}</div>
+    </div>
+  );
 }
 
 /**
- * One layout for every project. Phones: title, cover, facts, then the write-up.
- * Tablets and up: cover and facts in a side panel on the left, title and write-up on the right.
+ * The full write-up of a project, in a native modal <dialog>: it keeps keyboard focus inside,
+ * closes with Escape or the close button (a `method="dialog"` form, so no script is needed),
+ * and stays hidden until its card's "View details" button opens it.
+ * Phones: picture and facts, then the write-up, then the technologies, in one scrolling column.
+ * Large screens: the write-up on the left, picture, facts and technologies on the right.
  */
-function ProjectCard({ project }: { project: Project }) {
-  const isTeamProject = project.context.toLowerCase().includes("team");
+function ProjectDialog({ project }: { project: Project }) {
+  const id = detailsId(project);
+  const titleId = `${id}-title`;
   return (
-    <article
-      id={`project-${project.id}`}
-      aria-labelledby={`project-${project.id}-title`}
-      className="scroll-mt-24 overflow-hidden rounded-md border border-line bg-surface md:grid md:grid-cols-[16rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[20rem_minmax(0,1fr)]"
-      data-reveal
+    <dialog
+      id={id}
+      aria-labelledby={titleId}
+      {...lightDismiss}
+      className="max-h-[calc(100dvh-2rem)] w-[min(60rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-md border border-line bg-surface p-0 text-ink"
     >
-      <header className="px-6 pt-6 sm:px-8 sm:pt-8 md:col-start-2 md:row-start-1">
-        <h3 id={`project-${project.id}-title`} className="text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
-          {project.name}
-        </h3>
-        <p className="mt-1 text-base font-medium text-ink-3">{project.subtitle}</p>
-      </header>
-
-      <div className="mt-6 border-y border-line bg-paper md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:border-y-0 md:border-r">
-        {/* Covers load lazily: Projects is far below the fold, so the hero photo loads first. */}
-        <ProjectCover project={project} className="border-b border-line" />
-        <FactSheet project={project} />
-      </div>
-
-      <div className="flex flex-col gap-5 px-6 pb-6 pt-6 sm:px-8 sm:pb-8 md:col-start-2 md:row-start-2 md:pt-5">
-        <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
-
-        <div className="max-w-[68ch]">
-          <h4 className="label">My contribution</h4>
-          <div className="mt-3">
-            <BulletList items={project.contributions} />
-          </div>
+      {/* The focus ring is drawn inside the scroll area, because the dialog's edge would hide one drawn outside. */}
+      <div className="max-h-[calc(100dvh-2rem-2px)] overflow-y-auto overscroll-contain focus-visible:outline-offset-[-3px]">
+        {/* Stays in the top corner while the write-up scrolls under it. First in order, so it gets focus. */}
+        <div className="sticky top-0 z-10 flex h-0 justify-end">
+          <form method="dialog" className="mr-3 mt-3 sm:mr-4 sm:mt-4">
+            <button
+              type="submit"
+              data-dialog-close
+              className="inline-flex size-11 items-center justify-center rounded border border-line-strong bg-surface text-ink transition-colors hover:border-ink"
+            >
+              <Icon name="close" size={18} />
+              <span className="sr-only">Close</span>
+            </button>
+          </form>
         </div>
 
-        <TagList items={project.stack} label="Technologies and tools" />
+        <header className="border-b border-line px-5 pb-5 pr-[4.5rem] pt-5 sm:px-8 sm:pb-6 sm:pr-24 sm:pt-7">
+          <ContextLabel context={project.context} />
+          <h3 id={titleId} className="mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            {project.name}
+          </h3>
+          <p className="mt-1 text-sm font-medium text-ink-3 sm:text-base">{project.subtitle}</p>
+        </header>
 
-        <details className="group rounded border border-line bg-paper">
-          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            {detailsTitle(project, isTeamProject)}
-            <Icon name="chevron-right" size={16} className="shrink-0 transition-transform duration-200 group-open:rotate-90" />
-          </summary>
-          <div className="space-y-5 border-t border-line px-4 py-5">
-            {project.problem ? (
-              <div>
-                <h5 className="label">Problem</h5>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{project.problem}</p>
-              </div>
-            ) : null}
-            <div>
-              <h5 className="label">{isTeamProject ? "What the system does (team work)" : "Key features"}</h5>
-              <div className="mt-2">
-                <BulletList items={project.features} />
-              </div>
-            </div>
+        <div className="grid gap-x-10 gap-y-8 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr]">
+          <div className="space-y-5 md:grid md:grid-cols-2 md:gap-6 md:space-y-0 lg:col-start-2 lg:row-start-1 lg:block lg:space-y-5">
+            <ProjectCover
+              project={project}
+              sizes="(min-width: 1024px) 18rem, (min-width: 768px) 22rem, 100vw"
+              className="rounded border border-line"
+            />
+            <Facts project={project} withLinks />
           </div>
-        </details>
+
+          <div className="space-y-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+
+            <DialogBlock title="My contribution">
+              <BulletList items={project.contributions} />
+            </DialogBlock>
+
+            {project.problem ? (
+              <DialogBlock title="Problem">
+                <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">{project.problem}</p>
+              </DialogBlock>
+            ) : null}
+
+            <DialogBlock title={isTeamProject(project) ? "What the system does (team work)" : "Key features"}>
+              <BulletList items={project.features} />
+            </DialogBlock>
+          </div>
+
+          <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
+            <DialogBlock title="Technologies and tools">
+              <TagList items={project.stack} label="Technologies and tools" />
+            </DialogBlock>
+          </div>
+        </div>
       </div>
-    </article>
+    </dialog>
+  );
+}
+
+/**
+ * A wide card for a featured project. Phones: picture on top, like the other cards.
+ * Large screens: picture on the left, text on the right.
+ */
+function FeaturedProjectCard({ project }: { project: Project }) {
+  const titleId = `project-${project.id}-title`;
+  return (
+    <div>
+      <article
+        id={`project-${project.id}`}
+        aria-labelledby={titleId}
+        className="group relative grid scroll-mt-24 overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 hover:border-line-strong lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+        data-reveal
+      >
+        <ProjectCover
+          project={project}
+          sizes="(min-width: 1024px) 40rem, 100vw"
+          className="border-b border-line md:aspect-[2/1] lg:aspect-auto lg:min-h-[24rem] lg:border-b-0 lg:border-r"
+          imageClassName={coverZoom}
+        />
+        <div className="flex flex-col p-6 sm:p-8">
+          <div className="flex-1">
+            <ContextLabel context={project.context} />
+            <h3 id={titleId} className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+              {project.name}
+            </h3>
+            <p className="mt-1 text-base font-medium text-ink-3">{project.subtitle}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+            <Facts project={project} className="mt-5" />
+            <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+          </div>
+          <CardActions project={project} className="mt-6" />
+        </div>
+      </article>
+      <ProjectDialog project={project} />
+    </div>
+  );
+}
+
+/** A card in the three-column grid: picture, title, short summary, facts, technologies and links. */
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const titleId = `project-${project.id}-title`;
+  return (
+    <li className="flex">
+      <article
+        id={`project-${project.id}`}
+        aria-labelledby={titleId}
+        className="group relative flex w-full scroll-mt-24 flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 hover:border-line-strong"
+        style={{ "--reveal-delay": `${(index % 3) * 50}ms` } as CSSProperties}
+        data-reveal
+      >
+        <ProjectCover
+          project={project}
+          sizes="(min-width: 1024px) 22rem, (min-width: 768px) 50vw, 100vw"
+          className="border-b border-line"
+          imageClassName={coverZoom}
+        />
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex-1">
+            <ContextLabel context={project.context} />
+            <h3 id={titleId} className="mt-2 text-xl font-semibold tracking-tight text-ink">
+              {project.name}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-ink-3">{project.subtitle}</p>
+            {/* Three lines here; "View details" shows the whole summary. */}
+            <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+            <Facts project={project} className="mt-5" />
+            <CardTags items={project.stack} className="mt-5" />
+          </div>
+          <CardActions project={project} className="mt-6" />
+        </div>
+      </article>
+      <ProjectDialog project={project} />
+    </li>
   );
 }
 
@@ -172,16 +373,21 @@ export default function Projects() {
       title="Selected projects"
       intro={
         <>
-          Each project says whether it was a capstone, client, team, or personal project, and what my part was.
-          Links appear only where a public repository or live site exists.
+          Each project says whether it was a capstone, client, team, or personal project. Open one for the full
+          write-up, including what my part was. Links appear only where a public repository or live site exists.
         </>
       }
       stacked
     >
-      <div className="space-y-8">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+      <div className="space-y-5 lg:space-y-6">
+        {featuredProjects.map((project) => (
+          <FeaturedProjectCard key={project.id} project={project} />
         ))}
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {gridProjects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </ul>
       </div>
     </Section>
   );

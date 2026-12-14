@@ -4,12 +4,23 @@ import type { Project } from "@/types";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
+interface ProjectCoverProps {
+  project: Project;
+  /** How wide the cover is shown, for the browser (see `sizes` on next/image). */
+  sizes: string;
+  /** Classes for the frame, e.g. its border or a different aspect ratio. */
+  className?: string;
+  /** Classes for the picture itself, e.g. the hover zoom on cards. */
+  imageClassName?: string;
+}
+
 /**
  * Shows the project's real screenshot when `project.image` is set.
  * Otherwise draws a neutral placeholder cover. To use a screenshot, add the file to
  * /public/images/projects and set `image` on the project in src/data/portfolio.ts.
+ * Covers load lazily: Projects is far below the fold, so the hero photo loads first.
  */
-export function ProjectCover({ project, priority, className }: { project: Project; priority?: boolean; className?: string }) {
+export function ProjectCover({ project, sizes, className, imageClassName }: ProjectCoverProps) {
   if (project.image) {
     return (
       <div className={cn("relative aspect-[16/10] overflow-hidden bg-paper-2", className)}>
@@ -17,9 +28,8 @@ export function ProjectCover({ project, priority, className }: { project: Projec
           src={project.image.src}
           alt={project.image.alt}
           fill
-          priority={priority}
-          sizes="(min-width: 1024px) 320px, (min-width: 768px) 256px, 100vw"
-          className="object-cover object-top"
+          sizes={sizes}
+          className={cn("object-cover object-top", imageClassName)}
         />
       </div>
     );
@@ -30,7 +40,7 @@ export function ProjectCover({ project, priority, className }: { project: Projec
     <div
       aria-hidden="true"
       className={cn(
-        "relative grid aspect-[2/1] place-items-center overflow-hidden bg-paper-2 md:aspect-[16/10]",
+        "relative grid aspect-[16/10] place-items-center overflow-hidden bg-paper-2",
         "bg-[linear-gradient(to_right,rgb(var(--line))_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--line))_1px,transparent_1px)] bg-[size:32px_32px]",
         className,
       )}

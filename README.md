@@ -64,6 +64,7 @@ src/
 └── components/
     ├── layout/Navbar.tsx         # sticky header, scroll spy, mobile menu
     ├── sections/                 # Hero, About, Experience, Projects, ProjectCover,
+    │                             # ProjectDetailsButton (opens a project's write-up),
     │                             # Skills, Certificates, Contact (+ Footer)
     └── ui/                       # Icon set, SkillIcon + BrandLogo (icons and logos in Skills),
                                   # Section wrapper and tags, RevealObserver,
@@ -93,6 +94,17 @@ image: {
 
 The cover switches automatically. Keep the `alt` text short and specific, for example
 "NJ Water point-of-sale screen on the counter PC". To swap an existing picture, replace the file and update its `alt`.
+
+### How the Projects section is laid out
+
+- The project with `featured: true` (RepLiT) is the wide card at the top. The others fill a grid: three per row
+  on computers, two on tablets, one on phones. Six projects fill two full rows, so when you add one, also mark
+  one more project as featured, or the last row will be incomplete.
+- A card shows the picture, type, title, the first three lines of the summary, date, role, status, the first
+  five technologies, and up to two links: the site and the first repository.
+- **View details**, or a click anywhere else on the card, opens the full write-up in a dialog: the whole summary,
+  "My contribution", the problem, the features, every technology and every link.
+- A project without links shows "No public links" on its card. Its `linkNote`, if it has one, is in the write-up.
 
 ### Add your LinkedIn
 
