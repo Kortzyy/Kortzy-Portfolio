@@ -225,6 +225,45 @@ export const projects: Project[] = [
     icon: "chart",
   },
   {
+    id: "corn-yield-analysis",
+    name: "Yield Gaps, Inputs and Prices in Philippine Corn Production",
+    subtitle: "Industry analytics and predictive dashboard in R for the agriculture sector",
+    // "\u00A0" is a no-break space: it keeps "Team M2STZ" on one line when the text wraps.
+    context: "Course final project · Team\u00A0M2STZ",
+    period: "December 2026",
+    role: "Data Analyst",
+    summary:
+      "A five-member team analysis of corn production in the Philippines. It links ten years of PSA provincial data (2015–2024) with NASA POWER weather, regional fertilizer use, and the monthly farmgate price of yellow corn, and answers five research questions in a technical report, an executive dashboard, and a What-if page.",
+    problem:
+      "Corn yields differ widely between provinces, between white and yellow corn, and between Luzon, the Visayas, and Mindanao, yet planners who decide where to send yield-improvement support have little evidence on what goes with higher yields or where the price of yellow corn is heading.",
+    features: [
+      "Five research questions, with the Department of Agriculture’s corn program planners as the decision-maker: yield gaps, weather and fertilizer, provinces above the national yield, the island-group gap after rainfall, and the 2026 price.",
+      "Five public datasets from PSA, NASA POWER, and OCHA: provincial production and area, weather at each province capital, regional fertilizer use, the monthly farmgate price, and five earlier years kept for validation.",
+      "Key findings: yellow corn yields almost twice as much as white corn; yellow corn averages 4.33 t/ha in Luzon but 2.80 t/ha in the Visayas, a gap that rainfall does not explain; and one more 50-kg bag of urea per hectare goes with 0.51 t/ha higher yield for the same corn type, weather, and island group.",
+      "Models tested on province-years they had not seen and on 2010–2014 data: the regression’s typical error is 0.89 t/ha, and the logistic model labels 73.8% of new province-years correctly (AUC 0.83).",
+      "A 12-month ARIMA forecast of the yellow corn farmgate price, picked narrowly over seasonal naive and ETS models by its error on 2025 prices: 15.17 PHP/kg for December 2026, with a 95% interval of 11.03 to 19.32 PHP/kg.",
+      "An executive dashboard published on Vercel, and a What-if page in Shiny, run from RStudio, that predicts yield from the values a planner chooses.",
+    ],
+    contributions: [
+      "Found and downloaded the datasets from PSA OpenSTAT, NASA POWER, and OCHA, and recorded them in the data inventory and data dictionary.",
+      "Ran the statistical analysis (report Parts B to H): exploratory data analysis, hypothesis tests, regression and its diagnostics, logistic regression, ANCOVA, and time-series forecasting.",
+      "Set up the team’s GitHub repository and pushed the project, including the dashboard page for the Vercel deployment.",
+    ],
+    stack: ["R", "R Markdown", "tidyverse", "ggplot2", "car", "emmeans", "caret", "pROC", "forecast"],
+    links: [
+      { label: "Live dashboard", href: "https://pc25-m3-group-m2stz.vercel.app", kind: "live" },
+      { label: "Technical report", href: "https://pc25-m3-group-m2stz.vercel.app/report.html", kind: "site" },
+      { label: "GitHub repository", href: "https://github.com/M2STZ-Crew/pc25-m3-group-M2STZ", kind: "repo" },
+    ],
+    image: {
+      src: "/images/projects/corn-yield-analysis.webp",
+      alt: "Overview page of the corn dashboard: the title “Yield Gaps, Inputs and Prices in Philippine Corn Production” over an AI-generated cornfield picture, above four figures: 1,567 province-croptype-years, national yields of 4.21 t/ha for yellow corn and 1.96 t/ha for white corn in 2024, and a farmgate price of 15.45 PHP/kg",
+      width: 1600,
+      height: 1000,
+    },
+    icon: "chart",
+  },
+  {
     id: "nj-water-sales",
     name: "NJ Water Real-Time Sales Intelligence Platform",
     subtitle: "Sales dashboards and KPI reporting",
