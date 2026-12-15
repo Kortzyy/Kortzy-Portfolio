@@ -2,7 +2,7 @@
 import { Fragment } from "react";
 import type { CSSProperties, DialogHTMLAttributes, ReactNode } from "react";
 import { projects } from "@/data/portfolio";
-import type { Project, ProjectLink, ProjectStatus } from "@/types";
+import type { Project, ProjectLink } from "@/types";
 import { Section, Tag, TagList } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectCover } from "@/components/sections/ProjectCover";
@@ -21,21 +21,6 @@ const lightDismiss = { closedby: "any" } as unknown as DialogHTMLAttributes<HTML
 
 /** Slow, small zoom on the card picture while the card is hovered. */
 const coverZoom = "transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]";
-
-const statusStyle: Record<ProjectStatus, string> = {
-  Completed: "border-ok/30 bg-ok-soft text-ok",
-  "In use · Maintained": "border-ok/30 bg-ok-soft text-ok",
-  Ongoing: "border-warn/30 bg-warn-soft text-warn",
-  "Academic project": "border-accent/30 bg-accent-soft text-accent",
-};
-
-function StatusBadge({ status }: { status: ProjectStatus }) {
-  return (
-    <span className={cn("inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium", statusStyle[status])}>
-      {status}
-    </span>
-  );
-}
 
 const detailsId = (project: Project) => `project-${project.id}-details`;
 
@@ -95,12 +80,11 @@ function ExternalLink({ link, short }: { link: ProjectLink; short?: boolean }) {
   );
 }
 
-/** When, my role and status. The write-up adds every link, or the note on why there is none. */
+/** When and my role. The write-up adds every link, or the note on why there is none. */
 function Facts({ project, withLinks, className }: { project: Project; withLinks?: boolean; className?: string }) {
   const facts: { term: string; detail: ReactNode }[] = [];
   facts.push({ term: "When", detail: project.period });
   facts.push({ term: "My role", detail: project.role });
-  if (project.status) facts.push({ term: "Status", detail: <StatusBadge status={project.status} /> });
   if (withLinks && project.links.length > 0) {
     facts.push({
       term: "Links",
@@ -289,37 +273,62 @@ function ProjectDialog({ project }: { project: Project }) {
 
 /**
  * A wide card for a featured project. Phones: picture on top, like the other cards.
- * Large screens: picture on the left, text on the right.
+ * Large screens: picture on the left, text on the right. Without a picture, the text
+ * takes two columns: the summary on the left, the facts and links on the right.
  */
 function FeaturedProjectCard({ project }: { project: Project }) {
   const titleId = `project-${project.id}-title`;
+  const intro = (
+    <>
+      <ContextLabel context={project.context} />
+      <h3 id={titleId} className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+        {project.name}
+      </h3>
+      <p className="mt-1 text-base font-medium text-ink-3">{project.subtitle}</p>
+      <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+    </>
+  );
   return (
     <div>
       <article
         id={`project-${project.id}`}
         aria-labelledby={titleId}
-        className="group relative grid scroll-mt-24 overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 hover:border-line-strong lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+        className={cn(
+          "group relative grid scroll-mt-24 overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 hover:border-line-strong",
+          project.image && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+        )}
         data-reveal
       >
-        <ProjectCover
-          project={project}
-          sizes="(min-width: 1024px) 40rem, 100vw"
-          className="border-b border-line md:aspect-[2/1] lg:aspect-auto lg:min-h-[24rem] lg:border-b-0 lg:border-r"
-          imageClassName={coverZoom}
-        />
-        <div className="flex flex-col p-6 sm:p-8">
-          <div className="flex-1">
-            <ContextLabel context={project.context} />
-            <h3 id={titleId} className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
-              {project.name}
-            </h3>
-            <p className="mt-1 text-base font-medium text-ink-3">{project.subtitle}</p>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
-            <Facts project={project} className="mt-5" />
-            <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+        {project.image ? (
+          <>
+            <ProjectCover
+              project={project}
+              sizes="(min-width: 1024px) 40rem, 100vw"
+              className="border-b border-line md:aspect-[2/1] lg:aspect-auto lg:min-h-[24rem] lg:border-b-0 lg:border-r"
+              imageClassName={coverZoom}
+            />
+            <div className="flex flex-col p-6 sm:p-8">
+              <div className="flex-1">
+                {intro}
+                <Facts project={project} className="mt-5" />
+                <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+              </div>
+              <CardActions project={project} className="mt-6" />
+            </div>
+          </>
+        ) : (
+          // No screenshot yet (the code is private): the text takes both columns instead of a big empty picture.
+          <div className="grid gap-y-6 p-6 sm:p-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div className="md:pr-8 lg:pr-10">{intro}</div>
+            <div className="flex flex-col md:border-l md:border-line md:pl-8 lg:pl-10">
+              <div className="flex-1">
+                <Facts project={project} />
+                <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+              </div>
+              <CardActions project={project} className="mt-6" />
+            </div>
           </div>
-          <CardActions project={project} className="mt-6" />
-        </div>
+        )}
       </article>
       <ProjectDialog project={project} />
     </div>
@@ -370,7 +379,7 @@ export default function Projects() {
       id="projects"
       index="03"
       label="Projects"
-      title="Selected projects"
+      title="Projects"
       intro={
         <>
           Each project says whether it was a capstone, client, team, or personal project. Open one for the full

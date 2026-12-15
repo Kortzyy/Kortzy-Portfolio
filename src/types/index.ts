@@ -59,9 +59,7 @@ export interface ExperienceItem {
   projectId?: string;
 }
 
-export type ProjectStatus = "Completed" | "In use · Maintained" | "Ongoing" | "Academic project";
-
-export type ProjectIcon = "map" | "receipt" | "chart" | "calculator" | "chip";
+export type ProjectIcon = "map" | "receipt" | "chart" | "calculator" | "chip" | "pen";
 
 export interface ProjectLink {
   label: string;
@@ -83,8 +81,6 @@ export interface Project {
   /** e.g. "Capstone · Team M2STZ" or "Client project · Solo". */
   context: string;
   period: string;
-  /** Omit when the status has not been confirmed. */
-  status?: ProjectStatus;
   role: string;
   summary: string;
   problem?: string;

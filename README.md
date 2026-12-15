@@ -45,7 +45,7 @@ so each update needs a new drop.
 public/
 ├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
 ├── images/kurt-zarate.webp       # portrait in the hero
-├── images/projects/              # project pictures (RepLiT, COVID-19 case study, corn dashboard, calculator, RENEBOT)
+├── images/projects/              # project pictures (RepLiT, COVID-19 case study, corn dashboard, DrawAir, calculator, RENEBOT)
 ├── images/skills/logos.svg       # technology logos shown in Skills (one <symbol> per logo)
 └── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
@@ -97,11 +97,11 @@ The cover switches automatically. Keep the `alt` text short and specific, for ex
 
 ### How the Projects section is laid out
 
-- The project with `featured: true` (RepLiT) is the wide card at the top. The others fill a grid: three per row
-  on computers, two on tablets, one on phones. Six projects fill two full rows, so when you add one, also mark
-  one more project as featured, or the last row will be incomplete.
-- A card shows the picture, type, title, the first three lines of the summary, date, role, status, the first
-  five technologies, and up to two links: the site and the first repository.
+- The projects with `featured: true` (RepLiT and NJ Water Refilling Station) are the wide cards at the top. The
+  others fill a grid: three per row on computers, two on tablets, one on phones. Six projects fill two full rows,
+  so when you add one, also mark one more project as featured, or the last row will be incomplete.
+- A card shows the picture, type, title, the first three lines of the summary, date, role, the first five
+  technologies, and up to two links: the site and the first repository.
 - **View details**, or a click anywhere else on the card, opens the full write-up in a dialog: the whole summary,
   "My contribution", the problem, the features, every technology and every link.
 - A project without links shows "No public links" on its card. Its `linkNote`, if it has one, is in the write-up.

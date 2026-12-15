@@ -23,6 +23,7 @@ export type IconName =
   | "chart"
   | "calculator"
   | "chip"
+  | "pen"
   | "award"
   | "lock"
   | "sun"
@@ -94,6 +95,12 @@ const paths: Record<IconName, JSX.Element> = {
     <>
       <rect x="6" y="6" width="12" height="12" rx="1" />
       <path d="M9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+    </>
+  ),
+  pen: (
+    <>
+      <path d="M4 20l1.2-4.6L15.9 4.7a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8 4 20Z" />
+      <path d="m14 6.6 3.4 3.4" />
     </>
   ),
   award: (

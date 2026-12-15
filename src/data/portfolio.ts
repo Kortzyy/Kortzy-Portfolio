@@ -117,7 +117,6 @@ export const projects: Project[] = [
     subtitle: "Report Location and Incident In Time",
     context: "Capstone · Team M2STZ",
     period: "February 2026",
-    status: "Academic project",
     role: "Data Analyst / Quality Assurance",
     summary:
       "An Area-Based GPS Clustering and Progressive User Verification System for Fire Volunteer Organizations in Pasay City.",
@@ -155,7 +154,6 @@ export const projects: Project[] = [
     subtitle: "Point-of-sale and business management system",
     context: "Client project · Solo · Freelance",
     period: "August 2026",
-    status: "In use · Maintained",
     role: "IT System Developer (sole developer)",
     summary:
       "A cross-platform POS and management system for a water refilling station in Basista, Pangasinan, running on a Windows PC at the counter and on Android.",
@@ -176,6 +174,7 @@ export const projects: Project[] = [
     links: [],
     linkNote: "Source code is private at the client’s request.",
     icon: "receipt",
+    featured: true,
   },
   {
     id: "covid19-case-study",
@@ -285,12 +284,46 @@ export const projects: Project[] = [
     icon: "chart",
   },
   {
+    id: "drawair",
+    name: "DrawAir",
+    subtitle: "Draw in the air with webcam hand tracking",
+    context: "Personal project · Solo",
+    period: "December 2026",
+    role: "Developer",
+    summary:
+      "A web app that turns a webcam into a drawing tool: point a finger and draw in the air while MediaPipe tracks 21 points on each hand, right on the user’s device. It is an early preview; writing letters and numbers in the air, then saving and exporting drawings, come next.",
+    features: [
+      "Four hand poses: one finger draws, two fingers move a pointer that presses a button after a 0.6 s hold, an open hand pauses, and a fist held for 1.2 s clears the canvas, which Undo brings back.",
+      "Poses are read from MediaPipe’s 3D hand points, so they work at any hand size, distance, or angle, and the One Euro filter steadies the fingertip without making fast strokes lag.",
+      "A toolbar for hand, mouse, or keyboard: brush, eraser, 8 colors, 3 line sizes, undo, redo, and clear.",
+      "A clear camera permission screen, with a specific explanation for each camera problem, such as a blocked, busy, or unplugged camera.",
+      "A live performance readout measured in the browser: tracking and camera frame rates, detection time per frame, latency where the browser reports it, and whether MediaPipe runs on the GPU or the CPU.",
+      "Private by design: no accounts, backend, or analytics, and the camera image never leaves the browser.",
+    ],
+    contributions: [
+      "Designed and built the whole app: webcam access, hand tracking, gesture reading, fingertip smoothing, drawing with undo and redo, and the interface.",
+      "Wrote unit tests with Vitest, and a GitHub Actions check that type-checks, lints, tests, and builds every change.",
+      "Deployed it on Vercel as a static site, with a Content Security Policy that allows connections only to the site itself.",
+    ],
+    stack: ["MediaPipe", "React", "TypeScript", "Vite", "Zustand", "Vitest", "GitHub Actions", "Vercel"],
+    links: [
+      { label: "Live demo", href: "https://draw-air.vercel.app", kind: "live" },
+      { label: "GitHub repository", href: "https://github.com/Kortzyy/DrawAir", kind: "repo" },
+    ],
+    image: {
+      src: "/images/projects/drawair.webp",
+      alt: "DrawAir’s home page, with the headline “Your Hands. Your Canvas. No Touch Required.” and a drawing of a tracked hand tracing a line with its index finger",
+      width: 1600,
+      height: 1000,
+    },
+    icon: "pen",
+  },
+  {
     id: "calculator",
     name: "Calculator Web & Mobile",
     subtitle: "Eight calculators on the web, Android, and iOS",
     context: "Personal project · Solo",
     period: "2026 · rebuilt from my 2024 team project",
-    status: "Completed",
     role: "Developer",
     summary:
       "A rebuild of the web-based scientific calculator I led as a team final project in 2024: a framework-free web app and a matching Flutter app with the same eight calculators and the same results.",
