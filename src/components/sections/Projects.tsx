@@ -12,6 +12,10 @@ import { cn } from "@/lib/utils";
 /** Technologies shown on a grid card. The write-up lists them all. */
 const CARD_TAG_LIMIT = 5;
 
+/** Featured projects get a wide card above the grid; the rest fill the grid, three to a row. */
+const featuredProjects = projects.filter((project) => project.featured);
+const gridProjects = projects.filter((project) => !project.featured);
+
 /** Lets a click outside the dialog close it, in browsers that support it (the button's script covers the rest). */
 const lightDismiss = { closedby: "any" } as unknown as DialogHTMLAttributes<HTMLDialogElement>;
 
@@ -110,7 +114,7 @@ function Facts({ project, withLinks, className }: { project: Project; withLinks?
     <dl className={cn("grid grid-cols-[4.75rem_minmax(0,1fr)] gap-x-3 gap-y-2.5", className)}>
       {facts.map((fact) => (
         <Fragment key={fact.term}>
-          <dt className="label">{fact.term}</dt>
+          <dt className="label pt-0.5">{fact.term}</dt>
           <dd className="text-sm font-medium text-ink">{fact.detail}</dd>
         </Fragment>
       ))}
@@ -122,7 +126,7 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item.slice(0, 40)} className="flex gap-3 text-base leading-relaxed text-ink-2">
+        <li key={item.slice(0, 40)} className="flex gap-3 text-[15px] leading-relaxed text-ink-2">
           <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-4" />
           {item}
         </li>
@@ -181,7 +185,7 @@ function CardActions({ project, className }: { project: Project; className?: str
 function DialogBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h4 className="text-base font-semibold text-ink">{title}</h4>
+      <h4 className="label">{title}</h4>
       <div className="mt-3">{children}</div>
     </div>
   );
@@ -239,7 +243,7 @@ function ProjectDialog({ project }: { project: Project }) {
           </div>
 
           <div className="space-y-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <p className="max-w-[68ch] text-base leading-relaxed text-ink-2">{project.summary}</p>
+            <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
 
             <DialogBlock title="My contribution">
               <BulletList items={project.contributions} />
@@ -247,7 +251,7 @@ function ProjectDialog({ project }: { project: Project }) {
 
             {project.problem ? (
               <DialogBlock title="Problem">
-                <p className="max-w-[68ch] text-base leading-relaxed text-ink-2">{project.problem}</p>
+                <p className="max-w-[68ch] text-[15px] leading-relaxed text-ink-2">{project.problem}</p>
               </DialogBlock>
             ) : null}
 
@@ -267,7 +271,71 @@ function ProjectDialog({ project }: { project: Project }) {
   );
 }
 
-/** A project card: picture, type, title, short summary, facts, technologies and links. */
+/**
+ * A wide card for a featured project. Phones: picture on top, like the other cards.
+ * Large screens: picture on the left, text on the right. Without a picture, the text
+ * takes two columns: the summary on the left, the facts and links on the right.
+ */
+function FeaturedProjectCard({ project }: { project: Project }) {
+  const titleId = `project-${project.id}-title`;
+  const intro = (
+    <>
+      <ContextLabel context={project.context} />
+      <h3 id={titleId} className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-[1.75rem]">
+        {project.name}
+      </h3>
+      <p className="mt-1 text-base font-medium text-ink-3">{project.subtitle}</p>
+      <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
+    </>
+  );
+  return (
+    <div>
+      <article
+        id={`project-${project.id}`}
+        aria-labelledby={titleId}
+        className={cn(
+          "group relative grid scroll-mt-24 overflow-hidden rounded-md border border-line bg-surface transition-colors duration-200 hover:border-line-strong",
+          project.image && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+        )}
+        data-reveal
+      >
+        {project.image ? (
+          <>
+            <ProjectCover
+              project={project}
+              sizes="(min-width: 1024px) 40rem, 100vw"
+              className="border-b border-line md:aspect-[2/1] lg:aspect-auto lg:min-h-[24rem] lg:border-b-0 lg:border-r"
+              imageClassName={coverZoom}
+            />
+            <div className="flex flex-col p-6 sm:p-8">
+              <div className="flex-1">
+                {intro}
+                <Facts project={project} className="mt-5" />
+                <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+              </div>
+              <CardActions project={project} className="mt-6" />
+            </div>
+          </>
+        ) : (
+          // No screenshot yet (the code is private): the text takes both columns instead of a big empty picture.
+          <div className="grid gap-y-6 p-6 sm:p-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div className="md:pr-8 lg:pr-10">{intro}</div>
+            <div className="flex flex-col md:border-l md:border-line md:pl-8 lg:pl-10">
+              <div className="flex-1">
+                <Facts project={project} />
+                <TagList items={project.stack} label="Technologies and tools" className="mt-5" />
+              </div>
+              <CardActions project={project} className="mt-6" />
+            </div>
+          </div>
+        )}
+      </article>
+      <ProjectDialog project={project} />
+    </div>
+  );
+}
+
+/** A card in the three-column grid: picture, title, short summary, facts, technologies and links. */
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const titleId = `project-${project.id}-title`;
   return (
@@ -293,7 +361,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </h3>
             <p className="mt-1 text-sm font-medium text-ink-3">{project.subtitle}</p>
             {/* Three lines here; "View details" shows the whole summary. */}
-            <p className="mt-4 line-clamp-3 text-base leading-relaxed text-ink-2">{project.summary}</p>
+            <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-ink-2">{project.summary}</p>
             <Facts project={project} className="mt-5" />
             <CardTags items={project.stack} className="mt-5" />
           </div>
@@ -309,16 +377,27 @@ export default function Projects() {
   return (
     <Section
       id="projects"
+      index="03"
+      label="Projects"
       title="Projects"
-      intro="Open any project for the full write-up and my part in it. Links appear only where the code or the site is public."
+      intro={
+        <>
+          Each project says whether it was a capstone, client, team, or personal project. Open one for the full
+          write-up, including what my part was. Links appear only where a public repository or live site exists.
+        </>
+      }
       stacked
     >
-      {/* Every card is the same size: three to a row on computers, two on tablets, one on phones. */}
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+      <div className="space-y-5 lg:space-y-6">
+        {featuredProjects.map((project) => (
+          <FeaturedProjectCard key={project.id} project={project} />
         ))}
-      </ul>
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {gridProjects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }

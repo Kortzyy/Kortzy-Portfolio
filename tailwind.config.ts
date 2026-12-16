@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens: one typeface (IBM Plex Sans), neutral grays and one blue accent, in a light and a dark theme.
+ * Design tokens — "technical dossier" direction, in a light and a dark theme.
  * Every color is a CSS variable (RGB channels) set in src/app/globals.css: `:root` holds the light
  * theme and `.dark` the dark one, so components use the same classes in both themes.
  * Contrast (WCAG), light: ink-3 on paper 7.4:1 · ink-4 on paper 4.6:1 · accent on white 6.7:1.
@@ -22,6 +22,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
         paper: {

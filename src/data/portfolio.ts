@@ -28,9 +28,9 @@ export const profile: Profile = {
   fullName: "Kurt Russel B. Zarate",
   preferredName: "Kurt",
   initials: "KZ",
-  headline: "I’m a 4th-year BSIT student at The National Teachers College in Manila, looking for an OJT or internship.",
+  headline: "I find what breaks, measure what matters, and build what’s needed.",
   summary:
-    "I handled data analysis and quality assurance for our capstone, RepLiT, and built a point-of-sale system for a water refilling station as a freelance developer.",
+    "4th-year BSIT student at The National Teachers College, building practical skills through a capstone project, freelance client work, and independent projects in data analysis, quality assurance, and software development.",
   focusRoles: ["Data Analyst", "Quality Assurance", "Junior Developer"],
   openTo: "OJT and internship",
   location: "Manila, Philippines",
@@ -48,7 +48,7 @@ export const profile: Profile = {
 };
 
 export const aboutParagraphs: string[] = [
-  "I’m Kurt, a 4th-year Bachelor of Science in Information Technology student at The National Teachers College in Manila. Before college, I finished the STEM strand at the same school with highest honors.",
+  "I’m Kurt, a 4th-year Bachelor of Science in Information Technology student at The National Teachers College in Manila. Before college, I finished the STEM strand at the same school With Highest Honors.",
   "My work sits where data, testing, and development meet. On our capstone, RepLiT, I handled data analysis and quality assurance: cleaning and visualizing data, documenting the system, and evaluating it against ISO/IEC 25010:2023 with performance and automated tests.",
   "In August 2026 I designed and built a point-of-sale and business management system for a water refilling station as a freelance developer, from database security to production deployment. I keep learning through short courses on APIs, system administration, and the ethics of technology.",
 ];
@@ -73,22 +73,23 @@ export const careerInterests: CareerInterest[] = [
 
 export const education: Education[] = [
   {
-    period: "2023–2027",
+    period: "2023 – 2027",
     degree: "Bachelor of Science in Information Technology",
     school: "The National Teachers College",
     location: "Quiapo, Manila",
     note: "4th year",
   },
   {
-    period: "2021–2023",
+    period: "2021 – 2023",
     degree: "Science, Technology, Engineering, and Mathematics (STEM)",
     school: "The National Teachers College",
     location: "Quiapo, Manila",
+    note: "Graduated With Highest Honors",
   },
 ];
 
 export const honors: Honor[] = [
-  { title: "Graduated with Highest Honors (STEM)", issuer: "The National Teachers College", year: "2023" },
+  { title: "Graduated With Highest Honors (STEM)", issuer: "The National Teachers College", year: "2023" },
   { title: "CHEd Tertiary Education Subsidy (TES)", issuer: "The National Teachers College", year: "2023" },
 ];
 
@@ -145,6 +146,7 @@ export const projects: Project[] = [
       height: 1000,
     },
     icon: "map",
+    featured: true,
   },
   {
     id: "nj-water",
@@ -172,6 +174,7 @@ export const projects: Project[] = [
     links: [],
     linkNote: "Source code is private at the client’s request.",
     icon: "receipt",
+    featured: true,
   },
   {
     id: "covid19-case-study",
@@ -384,6 +387,8 @@ export const projects: Project[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: "Data analysis",
+    description: "From raw records to findings someone can act on.",
+    icon: "chart",
     items: [
       { name: "Data organization", icon: "layers" },
       { name: "Data cleaning", icon: "filter" },
@@ -395,6 +400,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Analytical tools",
+    description: "Where the analysis and dashboards are built.",
+    icon: "dashboard",
     items: [
       { name: "Microsoft Excel", icon: "table" },
       { name: "Google Sheets", logo: "googlesheets" },
@@ -406,6 +413,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Quality assurance & testing",
+    description: "Checking that software works, performs, and is accepted by its users.",
+    icon: "shield-check",
     items: [
       { name: "ISO/IEC 25010:2023 quality evaluation", icon: "clipboard-check" },
       { name: "Technology Acceptance Model (TAM)", icon: "users" },
@@ -416,11 +425,20 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Languages & frameworks",
+    title: "Programming languages",
+    description: "Languages I write code in.",
+    icon: "code",
     items: [
       { name: "JavaScript", logo: "javascript" },
       { name: "Dart", logo: "dart" },
       { name: "Python", logo: "python" },
+    ],
+  },
+  {
+    title: "Frameworks & platforms",
+    description: "For desktop, mobile, and web apps.",
+    icon: "devices",
+    items: [
       { name: "React", logo: "react" },
       { name: "Electron", logo: "electron" },
       { name: "Flutter", logo: "flutter" },
@@ -429,6 +447,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Databases & backend services",
+    description: "Data storage, security, and synchronization.",
+    icon: "server",
     items: [
       { name: "Supabase", logo: "supabase" },
       { name: "PostgreSQL (RBAC, Row-Level Security)", logo: "postgresql" },
@@ -437,6 +457,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Development tools",
+    description: "Everyday tools for building and testing.",
+    icon: "terminal",
     items: [
       { name: "Visual Studio Code", icon: "file-code" },
       { name: "Android Studio", logo: "androidstudio" },
@@ -678,6 +700,14 @@ export const certificates: Certificate[] = [
     image: "naipdc-bootcamp-2025",
     imageSize: { width: 1600, height: 1131 },
   },
+];
+
+/** Technical courses shown as "Recent coursework" in the Skills section (ids from `certificates`). */
+export const recentCourseworkIds: string[] = [
+  "packt-microservices-spring-boot",
+  "board-infinity-restful-apis-node-express",
+  "codio-api-development",
+  "edureka-getting-started-with-apis",
 ];
 
 export const certificateCategories: { value: "all" | Certificate["category"]; label: string }[] = [

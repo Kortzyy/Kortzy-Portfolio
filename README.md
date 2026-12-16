@@ -54,9 +54,9 @@ src/
 │                                 # projects, skills, certificates. Edit this file.
 ├── types/index.ts                # TypeScript types for the data
 ├── app/
-│   ├── layout.tsx                # font, page title, description, social preview tags,
+│   ├── layout.tsx                # fonts, page title, description, social preview tags,
 │   │                             # and the tiny script that applies the saved theme
-│   ├── fonts/                    # IBM Plex Sans (woff2) and its license
+│   ├── fonts/                    # IBM Plex Sans + JetBrains Mono (woff2) and their licenses
 │   ├── page.tsx                  # puts the sections in order
 │   ├── globals.css               # light and dark color values, buttons, focus ring, reveal animation
 │   ├── icon.svg                  # browser tab icon (KZ monogram)
@@ -97,8 +97,9 @@ The cover switches automatically. Keep the `alt` text short and specific, for ex
 
 ### How the Projects section is laid out
 
-- Every project gets the same card, in the order of `projects`: three per row on computers, two on tablets,
-  one on phones. There are no wide cards; with eight projects the last row on computers has two cards.
+- The projects with `featured: true` (RepLiT and NJ Water Refilling Station) are the wide cards at the top. The
+  others fill a grid: three per row on computers, two on tablets, one on phones. Six projects fill two full rows,
+  so when you add one, also mark one more project as featured, or the last row will be incomplete.
 - A card shows the picture, type, title, the first three lines of the summary, date, role, the first five
   technologies, and up to two links: the site and the first repository.
 - **View details**, or a click anywhere else on the card, opens the full write-up in a dialog: the whole summary,
@@ -147,8 +148,7 @@ Skills live in `skillGroups` in `src/data/portfolio.ts`. Each skill shows either
 { name: "Data cleaning", icon: "filter" },  // a line icon from src/components/ui/SkillIcon.tsx
 ```
 
-Each group is one card, three per row on computers (two on tablets, one on phones), so six groups fill two
-rows. The names you can use are listed in `BrandLogoName` and `SkillIconName` in `src/types/index.ts`. For a tool
+The names you can use are listed in `BrandLogoName` and `SkillIconName` in `src/types/index.ts`. For a tool
 that has no logo there yet, use an `icon` (for example `"code"` or `"database"`).
 The logos come from [Simple Icons](https://simpleicons.org); each one is a trademark of its owner, shown
 only to name the tool.
@@ -166,9 +166,8 @@ If you host the site somewhere else, set the environment variable `NEXT_PUBLIC_S
 
 ## Design notes
 
-- **Style:** plain and editorial: one typeface (IBM Plex Sans), gray text for dates and labels, one blue
-  accent (`#1D4ED8` in light, `#60A5FA` in dark) kept for links, buttons, and the focus ring, thin rules, and
-  4–6 px corners. Cards in a grid are all the same size.
+- **Style:** a "technical dossier" look: IBM Plex Sans for text, JetBrains Mono for labels, one blue
+  accent (`#1D4ED8` in light, `#60A5FA` in dark), thin rules, and 4–6 px corners.
 - **Light and dark themes:** the site follows the visitor's device setting. The sun/moon switch in the header
   overrides it, and the choice is remembered in that browser. Each color is defined twice in
   `src/app/globals.css` (`:root` for light, `.dark` for dark) and given its Tailwind name in
@@ -177,7 +176,7 @@ If you host the site somewhere else, set the environment variable `NEXT_PUBLIC_S
 - **Accessibility:** skip link, visible focus ring, keyboard-friendly mobile menu and certificate viewer,
   44 px touch targets, text contrast at WCAG AA or better in both themes, and reduced-motion support.
   Content is readable even with JavaScript turned off.
-- **Performance:** the font ships with the site in `src/app/fonts` (loaded with `next/font/local`), so a
+- **Performance:** both fonts ship with the site in `src/app/fonts` (loaded with `next/font/local`), so a
   build never has to download them from Google; images are pre-compressed WebP.
 - **Honest content:** only information from the CV, the project repositories, and their documentation.
   Team projects say they are team projects and list Kurt's own part. Links appear only where a public

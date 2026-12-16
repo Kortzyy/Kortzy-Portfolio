@@ -75,7 +75,7 @@ export default function Navbar() {
         <a href="#top" className="group flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded bg-ink text-sm font-semibold tracking-wide text-paper transition-colors group-hover:bg-accent"
+            className="grid h-9 w-9 place-items-center rounded bg-ink font-mono text-[13px] font-medium tracking-wider text-paper transition-colors group-hover:bg-accent"
           >
             {profile.initials}
           </span>
@@ -140,14 +140,17 @@ export default function Navbar() {
         className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper lg:hidden"
       >
         <ul className="container-page divide-y divide-line py-2">
-          {navLinks.map((link) => (
+          {navLinks.map((link, i) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="flex min-h-[56px] items-center justify-between text-lg font-medium text-ink"
               >
-                <span>{link.label}</span>
+                <span>
+                  <span className="mr-3 font-mono text-xs text-ink-4">{String(i + 1).padStart(2, "0")}</span>
+                  {link.label}
+                </span>
                 <Icon name="arrow-right" size={18} className="text-ink-4" />
               </a>
             </li>

@@ -3,14 +3,23 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// The font ships with the site (latin subset, variable weight; SIL Open Font License, see src/app/fonts).
-// Bundling it means builds never depend on downloading fonts from Google.
+// Both fonts ship with the site (latin subset, variable weight; SIL Open Font License, see src/app/fonts).
+// Bundling them means builds never depend on downloading fonts from Google.
 const sans = localFont({
   src: "./fonts/ibm-plex-sans-latin.woff2",
   weight: "100 700",
   style: "normal",
   display: "swap",
   variable: "--font-sans",
+});
+
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-mono",
+  adjustFontFallback: false,
 });
 
 const title = "Kurt Russel Zarate — Data Analyst · QA · Junior Developer";
@@ -63,7 +72,7 @@ const themeScript = `(function(){var d=document.documentElement;d.classList.add(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before the page paints: marks that JavaScript is available (for the reveal-on-scroll effect)
             and applies the saved theme, or the device's light/dark setting, so the page never flashes. */}

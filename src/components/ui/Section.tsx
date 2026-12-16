@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id: string;
+  index: string;
+  label: string;
   title: string;
   intro?: React.ReactNode;
   children: React.ReactNode;
@@ -12,16 +14,21 @@ interface SectionProps {
 }
 
 /**
- * Section layout: the heading (and intro) in the left column, content in the right column on
- * large screens; stacked on small screens, or always with `stacked`.
+ * Editorial section layout: a numbered label and heading in the left column,
+ * content in the right column on large screens; stacked on small screens.
  */
-export function Section({ id, title, intro, children, className, stacked }: SectionProps) {
+export function Section({ id, index, label, title, intro, children, className, stacked }: SectionProps) {
   const headingId = `${id}-heading`;
   return (
     <section id={id} aria-labelledby={headingId} className={cn("border-t border-line py-20 sm:py-24", className)}>
       <div className={cn("container-page", !stacked && "lg:grid lg:grid-cols-12 lg:gap-10")}>
         <header className={cn(stacked ? "mb-10 max-w-3xl" : "mb-10 lg:col-span-4 lg:mb-0")} data-reveal>
-          <h2 id={headingId} className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <p className="label">
+            <span className="text-accent">{index}</span>
+            <span aria-hidden="true"> / </span>
+            {label}
+          </p>
+          <h2 id={headingId} className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {title}
           </h2>
           {intro ? <div className="mt-4 max-w-md text-base leading-relaxed text-ink-3">{intro}</div> : null}
@@ -36,7 +43,7 @@ export function Tag({ children, className }: { children: React.ReactNode; classN
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded border border-line bg-surface px-2 py-0.5 text-xs font-medium leading-5 text-ink-2",
+        "inline-flex items-center rounded border border-line bg-surface px-2 py-0.5 font-mono text-[12px] leading-5 text-ink-2",
         className,
       )}
     >
