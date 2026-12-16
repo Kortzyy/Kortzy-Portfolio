@@ -11,7 +11,7 @@ export default function About() {
       title="An IT student who learns by shipping real work."
       intro="Data analysis, quality assurance, and development, practiced on a capstone, a client system, and personal projects."
     >
-      <div className="space-y-5 text-[17px] leading-relaxed text-ink-2" data-reveal>
+      <div className="space-y-5 text-base leading-relaxed text-ink-2 sm:text-lg" data-reveal>
         {aboutParagraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 24)}>{paragraph}</p>
         ))}

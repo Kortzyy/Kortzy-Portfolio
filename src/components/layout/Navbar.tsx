@@ -75,11 +75,11 @@ export default function Navbar() {
         <a href="#top" className="group flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded bg-ink font-mono text-[13px] font-medium tracking-wider text-paper transition-colors group-hover:bg-accent"
+            className="grid h-9 w-9 place-items-center rounded bg-ink font-mono text-sm font-medium tracking-wider text-paper transition-colors group-hover:bg-accent"
           >
             {profile.initials}
           </span>
-          <span className="sr-only text-sm font-semibold tracking-tight sm:not-sr-only sm:whitespace-nowrap">Kurt Russel Zarate</span>
+          <span className="sr-only text-sm font-semibold tracking-tight sm:not-sr-only sm:whitespace-nowrap">{profile.fullName}</span>
           <span className="sr-only"> (back to top)</span>
         </a>
 

@@ -97,9 +97,8 @@ The cover switches automatically. Keep the `alt` text short and specific, for ex
 
 ### How the Projects section is laid out
 
-- The projects with `featured: true` (RepLiT and NJ Water Refilling Station) are the wide cards at the top. The
-  others fill a grid: three per row on computers, two on tablets, one on phones. Six projects fill two full rows,
-  so when you add one, also mark one more project as featured, or the last row will be incomplete.
+- Every project gets the same card, in the order of `projects`: three per row on computers, two on tablets,
+  one on phones. With eight projects, the rows on a computer hold 3, 3 and 2.
 - A card shows the picture, type, title, the first three lines of the summary, date, role, the first five
   technologies, and up to two links: the site and the first repository.
 - **View details**, or a click anywhere else on the card, opens the full write-up in a dialog: the whole summary,
@@ -141,7 +140,9 @@ Note: the CV PDF itself contains your phone number. The website shows only your 
 
 ### Add or change a skill
 
-Skills live in `skillGroups` in `src/data/portfolio.ts`. Each skill shows either the tool's logo or a line icon:
+Skills live in `skillGroups` in `src/data/portfolio.ts`. Each group is one card with a `title`, a short
+`description` and an `icon`. The cards are all the same size: three per row on computers, so the six groups
+fill two full rows. Each skill shows either the tool's logo or a line icon:
 
 ```ts
 { name: "Python", logo: "python" },        // a logo from public/images/skills/logos.svg

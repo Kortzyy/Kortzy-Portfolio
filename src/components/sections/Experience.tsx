@@ -31,7 +31,7 @@ export default function Experience() {
 
             <ul className="mt-6 space-y-3">
               {job.highlights.map((highlight) => (
-                <li key={highlight.slice(0, 32)} className="flex gap-3 text-[15px] leading-relaxed text-ink-2">
+                <li key={highlight.slice(0, 32)} className="flex gap-3 text-base leading-relaxed text-ink-2">
                   <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-4" />
                   {highlight}
                 </li>

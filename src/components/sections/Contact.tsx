@@ -64,7 +64,7 @@ export function Contact() {
   };
 
   const fieldClass =
-    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-[15px] text-night-fg placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
+    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-base text-night-fg placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="on-dark border-t border-white/10 bg-night py-20 text-night-fg sm:py-24">
@@ -216,12 +216,12 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded bg-night-fg font-mono text-[13px] font-medium tracking-wider text-night"
+            className="grid h-9 w-9 place-items-center rounded bg-night-fg font-mono text-sm font-medium tracking-wider text-night"
           >
             {profile.initials}
           </span>
           <div>
-            <p className="text-sm font-semibold">Kurt Russel B. Zarate</p>
+            <p className="text-sm font-semibold">{profile.fullName}</p>
             <p className="text-xs text-white/60">
               © {year} · {profile.focusRoles.join(" · ")}
             </p>

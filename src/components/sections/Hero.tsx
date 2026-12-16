@@ -15,6 +15,18 @@ const facts = [
   { term: "Based in", detail: profile.location },
 ];
 
+/** Keeps the date after the last " · " on one line, so "2023–2027" or "August 2026" is never split. */
+function KeepDateTogether({ text }: { text: string }) {
+  const at = text.lastIndexOf(" · ");
+  if (at === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}&nbsp;·{" "}
+      <span className="whitespace-nowrap">{text.slice(at + 3)}</span>
+    </>
+  );
+}
+
 export default function Hero() {
   return (
     <section id="top" aria-labelledby="hero-heading" className="pb-16 pt-10 sm:pb-20 sm:pt-16">
@@ -29,14 +41,14 @@ export default function Hero() {
             >
               Kurt Russel
               <br />
-              Zarate
+              B. Zarate
             </h1>
 
-            <p className="mt-5 animate-rise-in font-mono text-sm text-ink-2 [animation-delay:120ms] sm:text-[15px]">
+            <p className="mt-5 animate-rise-in font-mono text-sm text-ink-2 [animation-delay:120ms] sm:text-base">
               {profile.focusRoles.join("  /  ")}
             </p>
 
-            <p className="mt-8 max-w-xl animate-rise-in text-2xl font-medium leading-snug tracking-tight text-ink [animation-delay:180ms] sm:text-[1.75rem]">
+            <p className="mt-8 max-w-xl animate-rise-in text-2xl font-medium leading-snug tracking-tight text-ink [animation-delay:180ms] sm:text-3xl">
               {profile.headline}
             </p>
 
@@ -79,7 +91,7 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <figure className="relative mx-auto max-w-[22rem] animate-rise-in [animation-delay:150ms] lg:ml-auto lg:mr-0 lg:max-w-none">
+            <figure className="relative max-w-[22rem] animate-rise-in [animation-delay:150ms] lg:ml-auto lg:mr-0 lg:max-w-none">
               <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-ink">
                 <Image
                   src={profile.photo.src}
@@ -105,7 +117,9 @@ export default function Hero() {
           {facts.map((fact) => (
             <div key={fact.term} className="border-b border-line py-4 sm:pr-6 lg:border-b-0 lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0">
               <dt className="label">{fact.term}</dt>
-              <dd className="mt-1.5 text-[15px] font-medium text-ink">{fact.detail}</dd>
+              <dd className="mt-1.5 text-base font-medium text-ink">
+                <KeepDateTogether text={fact.detail} />
+              </dd>
             </div>
           ))}
         </dl>

@@ -22,7 +22,7 @@ const mono = localFont({
   adjustFontFallback: false,
 });
 
-const title = "Kurt Russel Zarate — Data Analyst · QA · Junior Developer";
+const title = "Kurt Russel B. Zarate — Data Analyst · QA · Junior Developer";
 const description =
   "Portfolio of Kurt Russel B. Zarate, a 4th-year BSIT student at The National Teachers College, Manila. Data analysis, quality assurance, and software development, shown through a capstone, freelance client work, and personal projects.";
 
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title,
   description,
-  applicationName: "Kurt Russel Zarate — Portfolio",
+  applicationName: "Kurt Russel B. Zarate — Portfolio",
   authors: [{ name: "Kurt Russel B. Zarate", url: "https://github.com/Kortzyy" }],
   keywords: [
-    "Kurt Russel Zarate",
+    "Kurt Russel B. Zarate",
     "BSIT student",
     "Data Analyst",
     "Quality Assurance",

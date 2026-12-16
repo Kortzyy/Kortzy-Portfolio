@@ -43,7 +43,7 @@ export function Tag({ children, className }: { children: React.ReactNode; classN
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded border border-line bg-surface px-2 py-0.5 font-mono text-[12px] leading-5 text-ink-2",
+        "inline-flex items-center rounded border border-line bg-surface px-2 py-0.5 font-mono text-xs leading-5 text-ink-2",
         className,
       )}
     >

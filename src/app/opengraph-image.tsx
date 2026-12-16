@@ -2,7 +2,7 @@
 // Share preview image (LinkedIn, Messenger, etc.), generated at build time.
 import { ImageResponse } from "next/og";
 
-export const alt = "Kurt Russel Zarate — Data Analyst · QA · Junior Developer";
+export const alt = "Kurt Russel B. Zarate — Data Analyst · QA · Junior Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 26, color: "#52525B" }}>BSIT student · Portfolio</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -2, lineHeight: 1 }}>Kurt Russel Zarate</div>
+          <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -2, lineHeight: 1 }}>Kurt Russel B. Zarate</div>
           <div style={{ fontSize: 40, marginTop: 24, color: "#1D4ED8" }}>Data Analyst · QA · Junior Developer</div>
         </div>
         <div
