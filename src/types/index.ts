@@ -95,11 +95,6 @@ export interface Project {
   /** Real screenshot. When missing, a neutral placeholder cover is drawn. */
   image?: ProjectImage;
   icon: ProjectIcon;
-  /**
-   * Shows the project as a wide card above the three-column grid. Rows of the grid look
-   * best full, so pick the featured ones to leave a multiple of three below.
-   */
-  featured?: boolean;
 }
 
 /** Technology logos drawn by src/components/ui/BrandLogo.tsx. */
@@ -152,9 +147,6 @@ export type SkillItem = { name: string } & ({ logo: BrandLogoName } | { icon: Sk
 
 export interface SkillGroup {
   title: string;
-  description: string;
-  /** Icon in the group's header. */
-  icon: SkillIconName;
   items: SkillItem[];
 }
 

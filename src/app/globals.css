@@ -106,9 +106,9 @@
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
 
-  /* Small monospace label used for section numbers, dates and metadata. */
+  /* Small gray text for metadata: a project's type, a date, the name of a fact. */
   .label {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-3;
+    @apply text-sm text-ink-3;
   }
 
   .link {

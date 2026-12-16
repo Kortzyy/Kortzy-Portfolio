@@ -64,18 +64,13 @@ export function Contact() {
   };
 
   const fieldClass =
-    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-[15px] text-night-fg placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
+    "w-full rounded border border-white/20 bg-white/[0.04] px-3.5 py-3 text-base text-night-fg placeholder:text-white/60 transition-colors focus:border-accent-onDark focus:outline-none";
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="on-dark border-t border-white/10 bg-night py-20 text-night-fg sm:py-24">
       <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6" data-reveal>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-white/70">
-            <span className="text-accent-onDark">06</span>
-            <span aria-hidden="true"> / </span>
-            Contact
-          </p>
-          <h2 id="contact-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+          <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight sm:text-5xl">
             Hiring an OJT trainee or intern?
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
@@ -119,11 +114,11 @@ export function Contact() {
 
           <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-6 text-sm">
             <div>
-              <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Location</dt>
+              <dt className="text-white/60">Location</dt>
               <dd className="mt-1 text-night-fg">{profile.location}</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs uppercase tracking-[0.08em] text-white/60">Available for</dt>
+              <dt className="text-white/60">Available for</dt>
               <dd className="mt-1 text-night-fg">{profile.openTo}</dd>
             </div>
           </dl>
@@ -216,12 +211,12 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded bg-night-fg font-mono text-[13px] font-medium tracking-wider text-night"
+            className="grid h-9 w-9 place-items-center rounded bg-night-fg text-sm font-semibold tracking-wide text-night"
           >
             {profile.initials}
           </span>
           <div>
-            <p className="text-sm font-semibold">Kurt Russel B. Zarate</p>
+            <p className="text-sm font-semibold">Kurt Russel Zarate</p>
             <p className="text-xs text-white/60">
               © {year} · {profile.focusRoles.join(" · ")}
             </p>

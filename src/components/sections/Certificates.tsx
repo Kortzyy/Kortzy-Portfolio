@@ -77,8 +77,6 @@ export default function Certificates() {
   return (
     <Section
       id="certificates"
-      index="05"
-      label="Certificates"
       title="Certificates & awards"
       intro={
         <>
@@ -98,14 +96,14 @@ export default function Certificates() {
               aria-pressed={active}
               onClick={() => setFilter(category.value)}
               className={cn(
-                "inline-flex min-h-[40px] items-center gap-2 rounded border px-3.5 text-sm font-medium transition-colors",
+                "inline-flex min-h-[44px] items-center gap-2 rounded border px-3.5 text-sm font-medium transition-colors",
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-line-strong bg-surface text-ink-2 hover:border-ink hover:text-ink",
               )}
             >
               {category.label}
-              <span className={cn("font-mono text-xs", active ? "text-paper/70" : "text-ink-4")}>
+              <span className={cn("tabular-nums", active ? "text-paper/70" : "text-ink-4")}>
                 {counts[category.value] ?? 0}
               </span>
             </button>
@@ -117,7 +115,7 @@ export default function Certificates() {
         Showing {shown.length} of {visible.length} items
       </p>
 
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {shown.map((cert) => (
           <li key={cert.id} className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
             {cert.image ? (
@@ -142,11 +140,11 @@ export default function Certificates() {
             ) : (
               <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 border-b border-line bg-paper-2 p-6 text-center">
                 <Icon name="award" size={28} className="text-ink-3" />
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-3">Listed on CV</p>
+                <p className="text-sm text-ink-3">Listed on CV</p>
               </div>
             )}
 
-            <div className="flex flex-1 flex-col gap-3 p-5">
+            <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
               <p className="label">
                 {categoryLabel[cert.category]} · {cert.date}
               </p>
