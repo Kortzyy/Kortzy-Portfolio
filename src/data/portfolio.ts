@@ -171,6 +171,12 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "Electron", "Tailwind CSS", "Flutter", "Dart", "Supabase", "PostgreSQL"],
     links: [],
     linkNote: "Source code is private at the client’s request.",
+    image: {
+      src: "/images/projects/nj-water-sign-in.webp",
+      alt: "Sign-in screen of the NJ Water Refilling Station app on Windows",
+      width: 1333,
+      height: 833,
+    },
     icon: "receipt",
   },
   {

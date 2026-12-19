@@ -45,7 +45,7 @@ so each update needs a new drop.
 public/
 ├── Kurt-Russel-Zarate-CV.pdf     # the file behind every "Download CV" button
 ├── images/kurt-zarate.webp       # portrait in the hero
-├── images/projects/              # project pictures (RepLiT, COVID-19 case study, corn dashboard, DrawAir, calculator, RENEBOT)
+├── images/projects/              # project pictures (RepLiT, NJ Water, COVID-19 case study, corn dashboard, DrawAir, calculator, RENEBOT)
 ├── images/skills/logos.svg       # technology logos shown in Skills (one <symbol> per logo)
 └── certificates/                 # <name>.webp (full size) + <name>-thumb.webp (card)
 
